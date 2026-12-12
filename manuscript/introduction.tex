@@ -1,0 +1,226 @@
+\section{Introduction}\label{sec:introduction}
+
+An invariant parabola closes up on the Poincar\'e hemisphere to
+form the quadratic graphic $I_4^1$. One branch runs from infinity
+to a finite saddle-node. The other leaves the saddle-node and
+returns to the same point at infinity. How many limit cycles of
+one nearby quadratic field can follow this entire circuit?
+We prove that the maximum is three.
+
+This question belongs to the programme of Dumortier, Roussarie and
+Rousseau \cite{DRR94} on finiteness for quadratic systems.
+Rousseau \cite[\S4.7, p.~39]{R02} lists $I_4^1$ and $I_2^1$ among
+the graphics with a nilpotent point of multiplicity four.
+Huzak and Kristiansen \cite[p.~3]{HK26} point to Figure~8
+of \cite{DRR94} for both graphics. We give the corresponding
+parameter values in Section~\ref{sec:circuit}.
+
+\subsection{The complete graphic and its local cyclicity}
+
+Let $\lambda_*=1/\sqrt{3}$. In the original affine coordinates
+the field is
+\begin{equation}\label{eq:problem-field}
+ F_*\colon\quad
+ \dot x=\lambda_*x-y+x^2,\qquad
+ \dot y=x+\lambda_*y+2\lambda_*x^2+xy .
+\end{equation}
+For the parabola
+\begin{equation}\label{eq:problem-parabola}
+ y=\pi_*(x)=\tfrac12 x^2-\lambda_* x-\tfrac12(1+\lambda_*^2)
+\end{equation}
+we have
+\[
+ \frac{\mathrm d}{\mathrm dt}(y-\pi_*(x))=2x(y-\pi_*(x)),
+ \qquad
+ \left.\dot x\right|_{y=\pi_*(x)}=\tfrac12(x+2\lambda_*)^2.
+\]
+Thus the parabola is invariant and $x$ increases along both
+branches. At the unique finite equilibrium on the parabola the
+speed along it has a double zero and the transverse eigenvalue
+is $-4\lambda_*$.
+
+Embed the plane in the closed upper unit hemisphere by
+$\iota_*(x,y)=(x,y,1)/\sqrt{1+x^2+y^2}$. The saddle-node maps to
+$p_*=\iota_*(-2\lambda_*,2/3)$, and both ends of the parabola
+tend to $q_*=(0,1,0)$. Let $\Gamma_-$ and $\Gamma_+$ be the
+closures of the images of the branches of \eqref{eq:problem-parabola}
+with $x<-2\lambda_*$ and $x>-2\lambda_*$, respectively.
+The complete marked graphic, with its positive orientation, is
+\begin{equation}\label{eq:positive-word}
+ \gr=\Gamma_-\cup\Gamma_+,\qquad
+ q_*\xrightarrow{\ \Gamma_-\ }p_*
+     \xrightarrow{\ \Gamma_+\ }q_* .
+\end{equation}
+The graphic meets the equator only at $q_*$. Both branches are
+tangent to the equator there, as sketched in
+Figure~\ref{fig:circuit} after a change of coordinates.
+In Section~\ref{sec:circuit} we verify that the singularity at
+$q_*$ is nilpotent of multiplicity four.
+
+Let $\Qcal_2$ be the twelve-dimensional space of pairs of real
+polynomials in two variables of degree at most two, with the
+coefficient topology. Fix a smooth Riemannian metric on the closed
+hemisphere and let $\dH$ denote the induced Hausdorff distance.
+The condition $\dH(K,\gr)<\delta$ requires every point of $K$ to be
+within $\delta$ of $\gr$ and every point of $\gr$ to be within
+$\delta$ of $K$. For $F\in\Qcal_2$ let
+\[
+ n(F,\delta)=\#\{\,\gamma\text{ an isolated periodic orbit of }F:
+                    \dH(\iota_*(\gamma),\gr)<\delta\,\}.
+\]
+We count each geometric image once. The local cyclicity is the
+infimum of $\sup_{F\in\mathcal V}n(F,\delta)$ over all open
+neighborhoods $\mathcal V$ of $F_*$ and all $\delta>0$. We obtain
+a uniform upper bound and realize it by hyperbolic cycles.
+
+\begin{theorem}\label{thm:main}
+There exist an open neighborhood $\mathcal V$ of $F_*$ in
+$\Qcal_2$ and $\eps_*>0$ such that
+\[
+                    n(F,\eps_*)\le 3\qquad(F\in\mathcal V).
+\]
+Conversely, for every neighborhood $\mathcal U$ of $F_*$ in
+$\Qcal_2$ and every $\delta>0$ there is one field $F\in\mathcal U$
+with three geometrically distinct hyperbolic periodic orbits
+$\gamma_1,\gamma_2,\gamma_3$ satisfying
+\[
+             \max_{1\le j\le 3}\dH(\iota_*(\gamma_j),\gr)<\delta .
+\]
+Hence $\operatorname{Cycl}_{\Qcal_2}(\gr,F_*)=3$.
+\end{theorem}
+
+\paragraph{Which cycles count?}
+Yu and Han \cite[p.~292]{YH11} cite the classical examples of
+Chen and Wang \cite{CW79} and Shi \cite[pp.~1051, 1056]{Shi79}
+in which three limit cycles surround one focus and a fourth
+surrounds another. Yu and Han's own construction
+\cite[p.~296, Fig.~3]{YH11} gives the same $(3,1)$ distribution
+by perturbing an integrable quadratic system with two centers.
+
+Theorem~1 of the supplement gives an explicit sequence $F_n\to F_*$
+such that for every integer $n\ge1$ the field $F_n$ has at least
+four limit cycles. Three are nested around the origin alone and converge
+simultaneously to $\gr$ in Hausdorff distance. A fourth surrounds
+only the other equilibrium and converges to $\{-q_*\}=\{(0,-1,0)\}$.
+Since $\dH(\{-q_*\},\gr)>0$, only the first three of these four
+enter the local count for each sufficiently small fixed $\delta>0$
+and all sufficiently large $n$. Theorem~\ref{thm:main} then gives
+$n(F_n,\delta)=3$.
+
+Thus no coefficient neighborhood of $F_*$ admits a whole-plane
+bound of three. The example gives only a lower bound in the plane.
+The supplement proves existence and isolation independently.
+Its final paragraph uses the multiplicity bound in
+Proposition~\ref{prop:count} to deduce eventual hyperbolicity of the
+three cycles approaching $\gr$.
+Section~\ref{sec:sharpness} proves sharpness along a different sequence.
+
+\subsection{Contraction at the saddle-node and expansion at infinity}
+
+A trajectory close to the graphic may spend a long time near each
+vertex. Transverse distances contract at the finite saddle-node,
+but the derivative of the passage at infinity can be large enough
+to offset this contraction. Finitely smooth normal forms at a
+saddle-node separate the contraction
+from the regular parts of a return \cite[Section~2]{DIR02}.
+The nature of the second vertex matters. For instance, Rousseau and
+Zhu \cite[Theorem~3.8]{RZ04} prove finite cyclicity for a graphic
+with a passage between parabolic sectors at a nilpotent elliptic
+point of multiplicity three and a central passage at a saddle-node,
+assuming nonlinearity of the regular transition into its node sector.
+
+At the vertex of multiplicity four in $I_4^1$, a trajectory may
+approach the invariant equator on its attracting side, follow it
+past the change of transverse stability and leave on the repelling
+side. An entry--exit relation pairs the points of approach and departure.
+De Maesschalck and Schecter \cite[Theorem~1.1 and Corollary~1.2]{DMS16}
+study these relations and the regularity of the associated maps
+for a nonvanishing slow drift.
+
+Huzak and Kristiansen \cite[Theorem~2.4]{HK26} treat a turning
+point where the limiting slow flow has a quadratic zero ($n=1$).
+Their condition (2.7) requires $\lambda_0+\lambda_1 u-u^2\le -c$
+for all real $u$, with $c>0$ uniform over the parameter set.
+Under their hypotheses, including the matching condition (2.12)
+on the prescribed input interval, the transition is the limiting
+entry--exit map plus a correction that is $C^k$ in the input,
+$\epsilon$ and $\epsilon\log(1/\epsilon)$ for any prescribed finite
+$k$. They apply this result to their model (6.1) for $I_2^1$ and
+$I_4^1$ in \cite[Theorem~6.1]{HK26}.
+
+Under arbitrary quadratic perturbations, zeros of the drift on
+the equator may approach one another or a passing trajectory.
+We therefore estimate derivatives of the full return, including the
+finite passage, on an interval that varies with the field.
+
+\paragraph{Counting returns.}
+Let $h$ denote height on an incoming section at infinity. Write $T$
+for the passage to the outgoing section and $B$ for the map back
+through the finite part of the circuit. Our displacement and the
+logarithm of the return derivative satisfy
+\[
+ \Delta(h)=h-B(T(h)),\qquad
+ \Lr(h)=\log\big(B'(T(h))T'(h)\big),\qquad
+ \Delta'=1-e^{\Lr}.
+\]
+Since $\Delta'$ vanishes precisely where $\Lr$ does, Rolle's
+theorem gives at most three zeros of $\Delta$ if $\Lr$ has at
+most two zeros on one interval containing all relevant inputs.
+At any zero of $\Lr$, $T'$ must be large because $B'$ tends
+uniformly to zero along fields admitting the finite passage.
+
+We therefore follow each trajectory from an intermediate section,
+backward to the input and forward to the output. In suitable
+variables the two graphs satisfy
+\[
+ \frac{\mathrm ds}{\mathrm d\log y}=y+A_\pm(s),\qquad
+ A_\pm(s)=a+bs\ \pm(-d\sqrt{s}+\chi s^{3/2})+O(s^2).
+\]
+Here $s=0$ on the intermediate section and $y$ is a rescaled
+height. Both graphs start at the same height and share the affine
+part $a+bs$.
+
+In some parameter ranges $T'$ stays too small or every zero of
+$\Lr$ is a strict downward crossing. In the remaining case,
+suppose $\Lr$ has three zeros counted with multiplicity. The
+solution of the common affine equation suggests a parameter for
+the initial height in which we prove strict concavity of $\Lr$
+on the interval spanned by the three proposed zeros.
+
+Differentiation in this parameter gives three scalar equations
+with uniform damping, even for arbitrarily long passages. On
+each side the final error bound is proportional to the first
+variation of $s$ on that side. We can therefore determine the
+signs of both contributions to the second derivative of $\Lr$,
+including the effect of the nonlinear map $B$, without comparing
+the sizes of the variations.
+
+\paragraph{Realizing three cycles.}
+For $c>1$ the parabola in \eqref{eq:organizing} gives an $I_2^1$
+graphic with regular finite passage. The derivative of the
+transition between its ends tends to zero as $c\downarrow1$.
+For each fixed $c>1$ close to one, we choose a cubic drift with
+a correspondingly steep entry--exit map and vary two coefficients
+to prescribe the offset and derivative of the outer transition.
+Three simple zeros of one displacement give three hyperbolic cycles.
+As the perturbation tends to zero, all three converge to the $I_2^1$
+graphic. We then let $c\downarrow1$ to reach $I_4^1$.
+
+\paragraph{Organization.}
+Section~\ref{sec:circuit} shows that distinct cycles near the
+graphic give distinct zeros on one return interval, using the
+normal form proved in Appendix~\ref{app:finite}.
+Section~\ref{sec:slopes} reduces the count to $a/d^2\to+\infty$
+with $d>0$. Sections~\ref{sec:variation} and~\ref{sec:observed}
+estimate variations along the graphs and transfer the estimates
+to the return sections, completing the upper bound. The construction
+in Section~\ref{sec:sharpness} uses the convergence of the passage
+maps proved in Appendix~\ref{app:passage}.
+
+\paragraph{Conventions and notation.}
+All time changes preserve orientation in the open hemisphere.
+A prime on a one-variable map denotes differentiation in its argument,
+with the field fixed. We write $u\asymp v$ for positive quantities
+whose ratio is bounded above and below by positive constants.
+Constants in estimates may vary from line to line. The symbol $C$ in
+formulas for vector fields denotes a coefficient.

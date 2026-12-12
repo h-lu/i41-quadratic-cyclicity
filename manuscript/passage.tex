@@ -1,0 +1,217 @@
+\section{Convergence of the maps in the three-cycle construction}
+\label{app:passage}
+
+In Lemma~\ref{lem:lower-maps} we need two kinds of convergence.
+To preserve simple zeros we need the derivative of $S_{\eps,\varrho}$
+in the incoming coordinate. To prescribe the offset and the ratio
+of slopes we also need the dependence on $A,C$ of the value
+and first derivative of each outer map at zero. Throughout this
+appendix $c$ and hence $\eps$ are fixed, and $\varrho\downarrow0$.
+
+\subsection{The passage from \texorpdfstring{$L$ to $-L$}{L to -L}}
+
+We split the trajectory at its two crossings of
+$\eta=h_\varrho=(k\eps^2\varrho)^{12}$. On approach and departure
+we estimate the change in $\eta-\xi^2/2$. Between the crossings
+the height may be exponentially small, so we use a scaled logarithm.
+
+\paragraph{Approach and departure.}
+Let $H=\eta-\xi^2/2$. On each of these two parts of
+\eqref{p4:central}, with $\log\eta$ as independent variable,
+we have
+\begin{equation}\label{p4:fast-clock}
+ \frac{\mathrm dH}{\mathrm d\log\eta}
+ =-\frac{\varrho\xi P_\eps+\xi\eta(\ell_\varrho-B_\varrho)
+                         -\zeta_\varrho\eta^2}
+              {\xi B_\varrho+\zeta_\varrho\eta}.
+\end{equation}
+On slightly larger negative intervals of $H$ about the selected
+values, $\xi=\pm\sqrt{2(\eta-H)}$ is bounded away from zero.
+Up to a fixed height above the terminal ones, the denominator has
+the sign of $\xi$ and is bounded away from zero. The right side and
+its $H$ derivative are $O_\eps(\varrho)$.
+As the time length is $O_\eps(1+|\log\varrho|)$, integration and the
+first variational equation give
+\begin{equation}\label{eq:fast}
+ |H_{\rm end}-H_{\rm start}|+
+ |\partial_{H_{\rm start}} H_{\rm end}-1|
+                   \le C_\eps\varrho(1+|\log\varrho|).
+\end{equation}
+We first obtain this estimate at fixed $\log\eta$. Applying it up
+to a first exit from the enlarged intervals excludes such an exit
+for small $\varrho$. At $\xi=\pm L$ we determine the terminal
+time from $\eta-H=L^2/2$. The derivative of the left side in
+$\log\eta$ is $\eta-O_\eps(\varrho)$, bounded away from zero by
+\eqref{p4:L-window}. The terminal time thus has bounded derivative.
+By \eqref{p4:fast-clock} the extra term in \eqref{eq:fast} is
+$O_\eps(\varrho)$.
+
+Starting at $(u,h_\varrho)$ and going outward in reverse time to
+$\xi=L$ thus gives
+$\beta=-u^2/2+O_\eps(\varrho(1+|\log\varrho|))$ in $C^1_u$.
+The derivative $-u+o(1)$ is bounded away from zero. Taking the
+initial $u$ interval slightly larger than the one corresponding
+to $I_+$, this map can be inverted on all of $I_+$. The analogous
+map from $(-r,h_\varrho)$ in forward time to $\xi=-L$ gives
+$\beta=-r^2/2+O_\eps(\varrho(1+|\log\varrho|))$ in $C^1_r$.
+
+Both parts have $\xi'<0$ in forward time. Near each point on the
+axis selected by $u$ or $-r$, $P_\eps>0$. Farther out, the limiting
+height $(\xi^2-u^2)/2$ or $(\xi^2-r^2)/2$ is bounded below by a
+positive constant outside a fixed neighborhood of that point.
+By \eqref{eq:fast} the term $\ell_\varrho\eta$ there dominates
+$\varrho|P_\eps|$. In particular the two section hits are unique.
+
+\paragraph{First return to the chosen height.}
+Between the two hits write $Q=\varrho\log(\eta/h_\varrho)$.
+For $Q\le0$ its exact equation is
+\begin{equation}\label{eq:thin}
+ Q_\xi=\frac{\xi B_\varrho+\zeta_\varrho\eta}
+              {P_\eps+\ell_\varrho\eta/\varrho},\qquad
+ \eta=h_\varrho e^{Q/\varrho}.
+\end{equation}
+The entrance and exit points range over compact subsets of
+$(0,\eps)$ and $(-1,0)$ respectively. Thus $P_\eps\ge p_\eps>0$
+on a slightly larger interval in $\xi$ containing both sets.
+To locate the first return to $Q=0$, we extend the exponential
+for positive arguments by a smooth bounded function that agrees
+with it near zero and has bounded derivatives. The solution is
+unchanged up to the first return.
+Since $h_\varrho/\varrho=O_\eps(\varrho^{11})$ and one $Q$
+derivative costs at most $\varrho^{-1}$, the right side converges
+in $C^1$ to $\xi/P_\eps(\xi)$ with error $O_\eps(\varrho)$.
+
+For initial point $(u,0)$ in the $(\xi,Q)$ plane the limiting graph is
+\[
+                    Q_0(\xi)=\int_u^\xi\frac{s}{P_\eps(s)}\dd s .
+\]
+Its next zero for decreasing $\xi$ is $-r$ by \eqref{p4:action}.
+It is strictly negative between the two zeros and
+$Q_0'(-r)=-r/P_\eps(-r)<0$. The scalar integral equation and
+its first variation, including variation of the initial abscissa
+$u$, converge uniformly on the compact interval. To see the
+initial-value term explicitly, denote the extended right side
+by $F_\varrho(\xi,Q)$. At fixed $\xi$,
+\[
+ Q_u(\xi;u)=-F_\varrho(u,0)
+ \exp\left(\int_u^\xi
+          \partial_Q F_\varrho(t,Q(t;u))\dd t\right)
+ \longrightarrow -u/P_\eps(u).
+\]
+The signs of $Q_\xi$ near the two endpoints persist, and $Q$
+remains strictly negative on the intervening compact part.
+Consequently the exit at $\xi=-r_\varrho(u)$ is transverse and
+there is no earlier return. Differentiating $Q(-r_\varrho(u);u)=0$
+gives $r_\varrho'=Q_u/Q_\xi$ there. It follows that $r_\varrho$
+converges in $C^1$ to the radius $r$ in \eqref{p4:action}, with
+$\mathrm dr/\mathrm du=u P_\eps(-r)/(r P_\eps(u))>0$.
+Since $-\xi'\ge\varrho p_\eps$, each orbit completes this passage
+in finite time, crossing $\xi=0$ between the two hits. Composing
+with the two maps from \eqref{eq:fast} proves \eqref{p4:core-limit}.
+
+\subsection{The two outer graphs and their derivatives}
+
+It remains to connect $\xi=\pm L$ to the two outer sections and
+to prove \eqref{p4:tail-limits}. Let $q_1=|v-\gamma|$,
+$v=\gamma+\sigma q_1$ and $\widetilde P_\varrho(x)=\varrho^3 P_\eps(x/\varrho)$.
+For $\varrho L\le q_1\le d_f$, \eqref{eq:graph} gives
+\begin{equation}\label{p4:tail}
+ \begin{aligned}
+ \frac{\mathrm dz}{\mathrm dq_1}
+ &=F(q_1,z)=\frac{z\{q_1(1+2\gamma+\sigma q_1)+\sigma Cvz\}}
+                    {\widetilde P_\varrho(\sigma q_1)+\ell(v)z},\\
+ z(\varrho L)&=\varrho^2(L^2/2+\beta).
+ \end{aligned}
+\end{equation}
+We integrate in increasing $q_1$ on both sides. The sign
+$\sigma$ in the numerator accounts for the opposite directions
+relative to the chart flow.
+
+\paragraph{A common domain.}
+Since $|\gamma|=O_\eps(\varrho)$ and $\varrho/q_1\le1/L$,
+$|\widetilde P_\varrho(\sigma q_1)|\le C_\eps q_1^3$.
+For $w=z/q_1^2\in[1/4,3/4]$, the denominator in \eqref{p4:tail}
+is at least a positive constant times $q_1^2$ for small $d_f$.
+In this band
+\[
+                 \frac{\mathrm dw}{\mathrm d\log q_1}
+                           =1-2w+O_\eps(q_1)
+\]
+with the same order for the $w$ derivative of the error. Both
+boundary vectors point inward and the initial values are interior
+by \eqref{p4:L-window}. Thus the graph stays in the band and
+reaches the outer section once. The speed $D$ is positive and at
+least a constant times $q_1^2$, which suffices for finite time
+when $\varrho>0$.
+
+\paragraph{Variation in the initial height.}
+Write $F=z(B+Zz)/(P+\ell z)$ with $P=\widetilde P_\varrho(\sigma q_1)$,
+$B=q_1(1+2\gamma+\sigma q_1)$ and $Z=\sigma Cv$ locally.
+Differentiation gives
+\[
+ F_z=\frac{BP+2ZPz+Z\ell z^2}{(P+\ell z)^2},\qquad
+ F_{zz}=\frac{2P(ZP-B\ell)}{(P+\ell z)^3}.
+\]
+Using $B,Z=O(q_1)$, $P=O(q_1^3)$ and the band bounds gives
+\begin{equation}\label{p4:tail-majorants}
+ |F_z|\le C_\eps,\quad |F_{zz}|\le C_\eps q_1^{-2},\quad
+ |F_A|+|F_C|\le C_\eps q_1^2,\quad
+                   |F_{zA}|+|F_{zC}|\le C_\eps .
+\end{equation}
+For the last two bounds use $\ell_A=-v$, $\ell_C=v^2$,
+$Z_C=\sigma v$ and the independence of $\gamma,P$ from $A,C$.
+The variation $J=\partial_\beta z$ starts at $\varrho^2$ and
+satisfies $J_{q_1}=F_zJ$. Thus $J\asymp\varrho^2$ and
+\[
+ |\partial_\beta\log J|\le
+ \int_{\varrho L}^{d_f}|F_{zz}|J\dd q_1\le C_\eps\varrho .
+\]
+The logarithm of $J$ therefore varies by $O_\eps(\varrho)$
+over the fixed interval of $\beta$. It follows that
+$\phi_{\sigma,\varrho}'(\beta)=J(d_f,\beta)/J(d_f,0)\to1$
+uniformly. The normalization at zero gives $C^1_\beta$ convergence
+to the identity.
+
+\paragraph{Limit at the parabolic end.}
+At $\varrho=0$, start at $q_1=a>0$ with $z(a)=a^2/2$
+and let $a\downarrow0$. The equation for $w$ gives
+$|w-1/2|\le C q_1$ by integration. Two solutions in the band
+differ by at most $C a^2$ at the larger starting radius $a$,
+and the uniform bound for $F_z$ propagates this estimate to
+$d_f$. This gives a unique limiting graph $z_0$ in the band
+with $z_0=q_1^2/2+O(q_1^3)$. For the actual solutions we first
+fix $a>0$. The coefficients converge uniformly on $[a,d_f]$,
+and the discrepancy at $a$ is at most $Ca^2$. Letting
+$\varrho\downarrow0$ and then $a\downarrow0$ proves uniform
+convergence on compact intervals away from zero, including for
+the reference height $\beta=0$.
+
+\paragraph{Dependence on the two free coefficients.}
+For $\lambda=A,C$ the initial height is parameter independent.
+The equation for $z_\lambda$ and \eqref{p4:tail-majorants} give
+\begin{equation}\label{eq:paramtail}
+ (z_\lambda)_{q_1}=F_z z_\lambda+F_\lambda,\qquad
+ z_\lambda(\varrho L)=0,\qquad |z_\lambda|\le C_\eps q_1^3 .
+\end{equation}
+The corresponding integral equations converge uniformly on
+compact intervals away from zero to those with initial value zero
+at $q_1=0$. Indeed, splitting at $a$ gives integrals of size
+$O(a^3)$ over $q_1<a$, and the coefficients converge uniformly
+on the remaining interval.
+The bounds are uniform on the parameter rectangle. Integrating
+the parameter derivatives along line segments and passing to the
+limit identifies the limiting variations with the derivatives
+of $z_0$. In particular $|(z_0)_\lambda|\le C_\eps q_1^3$ and
+$a_{\sigma,\varrho}$ converges in $C^1_{A,C}$.
+Finally,
+\begin{equation}\label{eq:elltail}
+ \log\frac{c_{\sigma,\varrho}}{\varrho^2}
+   =\int_{\varrho L}^{d_f} F_z(q_1,z(q_1,0))\dd q_1
+   \longrightarrow\int_0^{d_f} (F_z)_{\varrho=0}(q_1,z_0(q_1))
+                          \dd q_1=\log\ell_\sigma .
+\end{equation}
+The differentiated integrands $F_{z\lambda}+F_{zz}z_\lambda$
+are bounded by $C_\eps(1+q_1)$. Splitting again at $a$ proves
+uniform convergence of these integrals and their first parameter
+derivatives. The limiting exponentials are positive. This completes
+the proof of Lemma~\ref{lem:lower-maps}.

@@ -1,0 +1,646 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,a4paper]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[margin=26mm]{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\renewcommand*{\HyperDestNameFilter}[1]{supp.#1}
+\hypersetup{pdftitle={A sequence of quadratic fields with at least four limit cycles},
+ pdfsubject={Supplement to The local cyclicity of the quadratic graphic I4-1 is three}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\D}{\mathcal D}
+\newcommand{\R}{\mathbb R}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+\title{A sequence of quadratic fields with at least four limit cycles}
+\author{\normalsize Supplement to \emph{The local cyclicity of the quadratic graphic $I_4^1$ is three}}
+\date{}
+\begin{document}
+\maketitle
+\section{Four limit cycles and two different limit sets}
+
+Theorem~1.1 of the article counts cycles near the complete
+graphic $I_4^1$. We construct a sequence of quadratic fields
+in which three cycles approach that graphic while a fourth
+approaches the opposite point of the equator. The sequence
+differs from the one in Section~6 of the article. We prove
+existence and isolation of all four cycles independently here.
+
+With $\lambda_*=1/\sqrt3$, put
+\[
+ F_*=(\lambda_*x-y+x^2,\ x+\lambda_*y+2\lambda_*x^2+xy),
+ \qquad M=\begin{pmatrix}\sqrt3/2&0\\ \sqrt3/4&3/4\end{pmatrix}.
+\]
+Write $\iota(x,y)=(x,y,1)/\sqrt{1+x^2+y^2}$.
+We denote the complete marked graphic $\Gamma_{I_4^1}$ of the article
+by $\Gamma$. It is the closure of the image under $\iota$ of the
+parabola $y=x^2/2-\lambda_*x-2/3$. The two branches meet at the
+marked equilibrium $\iota(-2\lambda_*,2/3)$ and at $q^+=(0,1,0)$.
+The opposite direction is $q^-=(0,-1,0)$. For each positive
+integer $n$, equations \eqref{par}--\eqref{orig} below specify
+one field $F_n$ in the original coordinates.
+
+\begin{theorem}\label{thm}
+For each integer $n\ge1$ the field $F_n$ in \eqref{orig} has at
+least four distinct isolated periodic orbits in $\R^2$. Three,
+$\gamma_{1,n},\gamma_{2,n},\gamma_{3,n}$, are nested around the
+origin alone. A fourth, $\gamma_{4,n}$, surrounds only the other
+equilibrium $(0,-4/(3k\rho^3))$, with $k,\rho$ as in \eqref{par}.
+As $n\to\infty$, $F_n\to F_*$ in quadratic coefficients and
+\[
+ \max_{1\le j\le3}d_{\rm H}(\iota(\gamma_{j,n}),\Gamma)\to0,
+ \qquad d_{\rm H}(\iota(\gamma_{4,n}),\{q^-\})\to0 .
+\]
+Consequently no
+coefficient neighborhood of $F_*$ has a whole-plane bound of three.
+\end{theorem}
+
+\paragraph{The coefficients.}
+We use the parameters
+\begin{equation}\label{par}
+\begin{gathered}
+ \eps=2^{-12n},\quad \rho=\eps^{32},\quad c=1+n^{-2},\quad
+ \beta=1-2\eps,\quad k=\eps^2+\eps^4,\quad a=2\eps-k,\\
+ S=\eps^2/32,\qquad T=a-2S,\qquad
+ \lambda=(4c+12)S-(c+6)a,\\
+ b=1-\beta\rho,\quad H=b-1/2,\quad g=c/(2b),\quad
+ A=1/(2H)+\lambda\rho^2 .
+\end{gathered}
+\end{equation}
+In the coordinates $(X,Y)^{\mathsf T}=M(x,y)^{\mathsf T}$ the
+auxiliary equations and their pullback are
+\begin{equation}\label{field}
+ \begin{aligned}
+ D=\dot X&=AX-Y+bX^2+a\rho^2XY-k\rho^3Y^2,\\
+ N=\dot Y&=X(c+X+Y),\\
+ F_n(x,y)&=\tfrac{2}{\sqrt3}\, M^{-1}(D,N)^{\mathsf T}\big|_{(X,Y)=M(x,y)} .
+ \end{aligned}
+\end{equation}
+The first two lines use the positive time of the auxiliary field.
+The last line gives $F_n=(P_n,Q_n)$ in the original coordinates
+and time, with
+\begin{equation}\label{orig}
+\begin{aligned}
+ P_n={}&\frac{2A-1}{\sqrt3}x-y+
+ \left(b+\frac{a\rho^2}{2}-\frac{k\rho^3}{4}\right)x^2
+ +\frac{\sqrt3}{2}(a\rho^2-k\rho^3)xy-\frac34 k\rho^3y^2,\\
+ Q_n={}&\frac{4c}{3}x+\sqrt3\,x^2+xy-P_n/\sqrt3 .
+\end{aligned}
+\end{equation}
+All twelve coefficients are fixed before choosing an orbit.
+Throughout, $\eps\le2^{-12}$, $n\sqrt\eps=n/64^n\le 1/64$,
+$0<S,T,a,k<10^{-3}$ and $|\lambda|<1$. Since
+$|A-1|\le 2\rho/(1-2\rho)+\rho^2\le4\rho$ and
+$|b-1|\le\rho$, the maximum
+absolute coefficient difference from $F_*$ is at most
+$4/(3n^2)+6\rho<2/n^2$.
+
+\paragraph{Two ways to close an orbit.}
+The same cubic governs the passages near $q^+$ and $q^-$.
+Near $q^-$ two arcs in $Y<0$ close around the second equilibrium.
+Near $q^+$ each arc must be continued through the finite plane.
+We find three cycles there by comparing the returning height with
+the initial height. In both constructions only the initial point
+varies for fixed $n$.
+
+\paragraph{Isolation.}
+We use the same criterion for both constructions. At a closed
+circuit take a short transverse segment with a single crossing
+direction. Transversality defines a map on a neighborhood of the
+hit by following nearby points for one turn back to the segment.
+Any periodic orbit through that neighborhood must return to its
+starting point on the segment. Indeed, two distinct intersections
+would contradict alternation of crossing directions along a segment
+through a Jordan curve. An isolated fixed point therefore isolates
+the periodic orbit, since a flow box at the hit meets every
+sufficiently close orbit. No bound on nearby periods is needed.
+
+\section{Passage near the equator in the two charts}\label{sec:small}
+
+To compare the motion near $q^+$ and $q^-$, we use $v=X/Y$
+and $z=1/Y$ for $Y\ne0$. Write
+\[
+ \sigma=\operatorname{sign}Y,\qquad v=\rho\xi,\quad
+ z=\sigma\rho^2 w,\quad w>0,\quad L=256,\quad h=\rho^2 .
+\]
+In each half-plane let $\mathcal B_\sigma$ be the box given by
+$|\xi|\le L$ and $0<w\le L^2$. Define
+\begin{align*}
+ P(\xi)&=(1+\xi)\big((\xi-\eps)^2+\eps^4\big)
+        =\xi^3+\beta\xi^2-a\xi+k,\\
+ \ell&=1-A\rho\xi+c\rho^2\xi^2,\qquad
+ B_\sigma=1+\rho\xi+\sigma c\rho^2 w .
+\end{align*}
+In positive time, with $\mathrm d/\mathrm d\tau=(|z|/\rho)\,\mathrm d/\mathrm dt$,
+the equations are
+\begin{equation}\label{central}
+ \xi'=-\sigma\rho P(\xi)-\ell w,\qquad
+ w'=-\sigma\xi w B_\sigma .
+\end{equation}
+Indeed $\dot v=-\ell-\rho^3 P(\xi)/z$ and
+$\dot z=-v(1+v+cz)$ in the auxiliary time $t$.
+In the boxes $|\ell-1|,|B_\sigma-1|\le 10^3\rho$.
+The factor $w$ in $w'$ keeps each finite chart segment starting
+at $w>0$ off the axis. The time change along such a segment has
+a positive minimum and a finite maximum for each fixed orbit.
+
+The cubic $P$ is positive on $[0,\infty)$ and small near $\eps$.
+To compare the two passages near $w=0$ we trace both arcs in
+$w<h$ from positive to negative $\xi$. This requires forward
+time in $\mathcal B_+$ and backward time in $\mathcal B_-$.
+The two inputs $\eps/2$ and $2\eps$ will be used in the sign
+tests for the returns.
+
+\begin{lemma}\label{thin}
+Start at $(u,h)$, $\eps/8\le u\le2$. Follow \eqref{central}
+forward for $\sigma=+1$ and backward for $\sigma=-1$.
+The first return to $w=h$ occurs in finite time at
+$(-r_\sigma(u),h)$, with $0<w<h$ in between. The functions $r_\sigma$
+are real analytic on this interval, including neighborhoods of the ends,
+and
+\begin{equation}\label{r-bounds}
+ \eps/32<r_\sigma(u)<5/4,\qquad
+ r_\sigma(\eps/2)<32\eps,\qquad r_\sigma(2\eps)>1/2 .
+\end{equation}
+For $\sigma=+1$, $\xi$ decreases strictly throughout this passage.
+\end{lemma}
+
+\begin{proof}
+We first estimate the change in $\log w$ while $\xi$ decreases.
+For larger negative excursions a trapping argument suffices.
+
+\noindent\textbf{Step 1. Crossing the axis $\xi=0$.}
+With $s=\sigma\tau$ the derivatives in the chosen direction are
+$-\rho P-\sigma\ell w$ and $-\xi w B_\sigma$.
+On $[0,u]$ we have $P\ge\eps^4$ and $w\le h$ by the sign of
+$\mathrm dw/\mathrm ds$. Thus $-\mathrm d\xi/\mathrm ds\ge
+\rho(\eps^4-2\rho)>0$ there, including for the reversed flow.
+The trajectory reaches $\xi=0$ with $w<h$.
+On the negative side put $r=-\xi$. While $0\le r\le1/2$ and
+$w\le h$, $P(-r)\ge(r+\eps)^2/2$, so $r$ increases strictly.
+
+\noindent\textbf{Step 2. Bounds for the point of return.}
+On these two intervals the function $Q=\rho\log(w/h)$ satisfies
+\[
+ \frac{\dd Q}{\dd\xi}=\frac{\xi B_\sigma}{P(\xi)+\sigma\ell w/\rho}.
+\]
+The factor multiplying $\xi/P(\xi)$ is between $0.99$ and $1.01$,
+since $\ell w/\rho\le2\rho$. Write
+\[
+ I_+(u)=\int_0^u\frac{x}{P(x)}\dd x,\qquad
+ I_-(r)=\int_0^r\frac{x}{P(-x)}\dd x .
+\]
+Thus at each reached $r\le1/2$ up to the first return,
+\begin{equation}\label{budget}
+ -1.01 I_+(u)+0.99 I_-(r)\le Q(-r)
+ \le-0.99 I_+(u)+1.01 I_-(r).
+\end{equation}
+To locate the first zero of $Q$ after entry, we use the following
+bounds.
+\begin{align*}
+ I_+(\eps/8)&\ge 1/256,& I_-(\eps/32)&\le1/1024,\\
+ I_+(\eps/2)&\le 1/2,& I_-(32\eps)&\ge (\log32)/5,\\
+ I_+(2\eps)&\ge1/(4\eps),& I_-(1/2)&\le 2\log(1/\eps).
+\end{align*}
+The three bounds in the first column follow respectively from
+$P\le2\eps^2$ up to $\eps/8$, $P\ge\eps^2/4$ up to $\eps/2$,
+and $P\le4\eps^4$ on $[\eps,\eps+\eps^2]$. For the second column
+we use $P(-x)\ge(x+\eps)^2/2$ and, on $[\eps,32\eps]$,
+$P(-x)\le5x^2$. In the last row $\log(1/\eps)\le1/\sqrt\eps$.
+
+By \eqref{budget} the first row excludes a return up to $\eps/32$.
+The second row requires a return before $32\eps$ for $u=\eps/2$.
+By the third row, for $u=2\eps$ the orbit reaches $1/2$ with
+$Q<0$.
+
+\noindent\textbf{Step 3. Finite return and dependence on the input.}
+For every input the vector field points strictly inward at the
+two vertical sides of the strip $\eps/32\le r\le5/4$ while $w\le h$.
+Indeed $\mathrm dr/\mathrm ds=\rho P(-r)+\sigma\ell w$
+and $P(-5/4)<-1/4$. Inside the strip $\mathrm d\log w/\mathrm ds$
+is at least $\eps/64$. The entrance height $w_{\rm in}$ is positive,
+so the remaining time is at most $64\log(h/w_{\rm in})/\eps$.
+Thus the first return takes finite time even when the orbit
+approaches the root $-1$. For $\sigma=+1$ a zero of $r'$ would
+give $r''=\ell w'>0$, excluding a first zero. For $\sigma=-1$
+we use only confinement if the orbit reaches $r=1/2$.
+
+Both hits are transverse, and the flow is analytic near each
+finite segment. On a compact middle portion $w<h$ strictly,
+and the strict signs of $\mathrm dw/\mathrm ds$ persist near
+the endpoints. Thus the local analytic hit given by the implicit
+function theorem remains the first hit for nearby inputs.
+\end{proof}
+
+\section{The fast arcs and the fourth cycle}\label{sec:fast}
+
+We now extend the arcs of Lemma~\ref{thin} into $w>h$. In the
+upper box we control $\xi^2/2-w$ and in the lower box $\xi^2/2+w$.
+Indeed, in either box the identity for $\xi\ne0$
+\begin{equation}\label{energy}
+ \frac{\dd(\xi^2/2-\sigma w)}{\dd\log w}
+ =\frac{\rho P(\xi)+\sigma(\ell-B_\sigma)w}{B_\sigma}
+\end{equation}
+gives an absolute bound of $10^9\rho$ on the right-hand side,
+since $|P(\xi)|\le 2L^3$ and $w\le L^2$. On a monotone piece
+between $h$ and $L^2$ the change in $\xi^2/2-\sigma w$ is at most
+\[
+ 10^9\rho\log(L^2/h)\le10^{11}\rho/\eps<\eps^8 .
+\]
+Here $\log(L^2/h)=16\log2+64\log(1/\eps)$ and
+$\log(1/\eps)\le1/\sqrt\eps$. The estimate holds up to a hit of
+$\xi=0$ by continuity.
+
+\subsection{The arc through the upper box}
+For $\eps/8\le u\le1/2$ we follow the orbit from $(u,h)$ backward
+to $\xi=L$ and from $(-r_+(u),h)$ forward to $\xi=-L$.
+Writing $w_R,w_L$ for the respective heights, we obtain
+\begin{equation}\label{ports}
+ \begin{aligned}
+ |w_R-L^2/2+u^2/2|&\le2\eps^8,\\
+ |w_L-L^2/2+r_+(u)^2/2|&\le2\eps^8.
+ \end{aligned}
+\end{equation}
+Indeed, $w$ increases in each indicated direction. By \eqref{energy},
+$\xi^2/2\ge (\eps/32)^2/2-h-\eps^8>0$ until exit. Thus $w$
+grows at a rate bounded below by a positive multiple of $w$ for
+fixed $n$. By the same estimate the orbit reaches $|\xi|=L$
+before it can reach $w=L^2$. The right exit is transverse
+because $P>0$ there. On the left the first-zero argument for $r'$
+from Lemma~\ref{thin} continues to apply.
+In forward time this gives a single arc with strictly decreasing
+$\xi$, from the section $\xi=L$ to the section $\xi=-L$ through $(u,h)$.
+
+\subsection{Closing an orbit in the lower box}
+Here the nearly conserved quantity is $\xi^2/2+w$. For
+$2\eps\le u\le2$ we now start at $(u,h)$ in \emph{forward}
+time, so $w$ first increases. By \eqref{energy} the energy stays
+within $\eps^8$ of $u^2/2+h$ until $\xi=0$ and within $2\eps^8$
+through the decreasing part down to $w=h$.
+
+To justify both passages we apply the estimate up to first exit.
+It keeps $|\xi|<3$ and $w<4$. For $|\xi|\le u/2$ one has
+$w\ge u^2/4$ and $\xi'=\rho P-\ell w\le-u^2/8$.
+As long as $\xi\ge u/2$, $w$ grows at least exponentially
+with rate $u/4$, so this central strip must be reached.
+The orbit traverses it from right to left, with $w>h$, and cannot
+recross its left boundary. Then $w$ decreases at least exponentially
+with rate $u/4$ until the transverse hit $(-f(u),h)$.
+In particular $f>0$ is analytic and
+\begin{equation}\label{neg}
+ |f(u)^2/2-u^2/2|\le2\eps^8,\qquad
+ f(2\eps)<1/2<r_-(2\eps),\qquad f(2)>5/4>r_-(2).
+\end{equation}
+
+The two endpoint signs give a zero of $f-r_-$. In positive time
+the fast arc runs from $(u,h)$ to $(-f(u),h)$ and the arc in
+$w<h$ from Lemma~\ref{thin} runs from $(-r_-(u),h)$ back to
+$(u,h)$. When $f(u)=r_-(u)$ these arcs close and meet the positive
+part of $w=h$ just once per circuit.
+
+By transversality the two maps from the positive to the negative
+part of $w=h$ are local analytic diffeomorphisms. Near a zero,
+the first return in the positive coordinate is $r_-^{-1}\circ f$.
+The analytic difference $f-r_-$ has opposite endpoint signs on
+one connected interval, so all its zeros are isolated.
+The criterion of Section~1 applies to the positive part of $w=h$.
+We have obtained a limit cycle entirely in $\mathcal B_-$ for
+the field \eqref{field}.
+
+\section{The return through the finite plane}\label{sec:outer}
+
+To close an arc through the upper box, we follow the orbit from
+the left section in \eqref{ports} through finite $X$ back to
+the right section. A quadratic polynomial $W$ with approximately
+invariant zero set provides a common coordinate for comparing
+the two heights. Put
+\begin{equation}\label{conic}
+\begin{aligned}
+ p&=1+X^2,\qquad d=(c+1)/2,\qquad V=Y+d,\qquad
+ W_0=V-p/2,\\
+ R&=-S(Y+c)^2+T\big((2Y+c)X+6Y+9c/2\big),\\
+ W&=Y-HX^2+g-\rho^2 R,\qquad
+ U=\frac{W}{\rho^2 V^2},\qquad J=2T(2X+Y).
+\end{aligned}
+\end{equation}
+We use $U$ only where $V>0$. Let $U_R$ and $U_L$ be its values
+at the two hits in \eqref{ports}. The orbit starts on the right
+at $U_R$, leaves the upper box on the left at $U_L$ and returns
+to the right at a value we denote by $U_{\rm ret}$. We need an
+absolute error estimate for this last transition.
+
+\begin{proposition}\label{outer}
+For every $u\in[\eps/8,1/2]$ the positive-time orbit from the left
+section in \eqref{ports} reaches the right section $v=\rho L$, $Y>0$
+transversely. Between these hits it stays outside both boxes.
+The landing value $U_{\rm ret}$ satisfies
+\begin{equation}\label{return}
+ |U_{\rm ret}-m U_L|\le\eps^6,\qquad
+ m=\exp(-4\pi n).
+\end{equation}
+The values on the two sections satisfy
+\begin{equation}\label{raw-u}
+ |U_R-S+u^2/2|\le3\eps^8,\qquad
+ |U_L-S+r_+(u)^2/2|\le3\eps^8 .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+We first compute the section coordinates and the differential
+equation for $W$. We then estimate $U$ in a tube around the
+parabola and locate the first return within that tube.
+
+\noindent\textbf{Step 1. Coordinates on the sections.}
+At $v=\pm\rho L$, $z=\rho^2w$, we have
+\begin{equation}\label{change}
+ \begin{aligned}
+ U&=\frac{w-HL^2+g\rho^2 w^2-z^2 R}{(1+d z)^2},\\
+ z^2R&=-S(1+cz)^2+
+ T\big((2+cz)v+6z+9c z^2/2\big).
+ \end{aligned}
+\end{equation}
+For $L^2/4\le w\le L^2$, the difference between $U$ and
+$w-L^2/2+S$ is bounded by $10^{12}\rho<\eps^8$ in both value
+and first $w$ derivative.
+Indeed $|H-1/2|\le\rho$, $g\le2$, $|v|=\rho L$,
+$z\le\rho^2 L^2$, $z_w=\rho^2$, $|T|,S<10^{-3}$ and
+$|(1+dz)^{-2}-1|\le 3z$. Thus $U$ is strictly increasing there.
+Equations \eqref{ports} give \eqref{raw-u}, in particular $|U_L|<1$.
+
+\noindent\textbf{Step 2. Cancellation in the equation for $W$.}
+Write $D_0=X-Y+X^2$, $f_c=(X^2+2X+c)/2$.
+The choice of $R$ cancels the terms of order $\rho^2$ in the
+remainder. More precisely,
+\begin{equation}\label{identity}
+\begin{aligned}
+ \dot W&=(2bX+\rho^2J)W+\rho^3 E,\\
+ E&=2\beta X^2(\lambda+aY)+2HkXY^2
+    -R_X\frac{D-D_0}{\rho}-2\beta X R-J\frac{W-W_0}{\rho}.
+\end{aligned}
+\end{equation}
+To see the cancellation, we differentiate $Y-HX^2+g$ and
+subtract $2bX(Y-HX^2+g)$. The result is
+$-2H\rho^2 X^2(\lambda+aY)+2Hk\rho^3 XY^2$.
+The remaining identity at order two is
+\[
+ R_X D_0+R_Y N-2X R+J W_0=-X^2(\lambda+aY).
+\]
+This follows by expansion using \eqref{par}. In this way the
+choice of $\lambda$ in $A$ fixes the shift $S$ on both sections.
+
+\noindent\textbf{Step 3. A tube with increasing $X$.}
+At the left hit $X_0=-L/(\rho w_L)$, with
+$1/(\rho L)\le|X_0|\le3/(\rho L)$ by \eqref{ports}.
+Here $V/p=(w_L+d\rho^2 w_L^2)/(L^2+\rho^2 w_L^2)$ lies between
+$1/4$ and $1$. We continue up to $X_1=4/(\rho L)$, provisionally
+requiring
+\begin{equation}\label{tube}
+ |U|\le8,\qquad p/4\le V\le p.
+\end{equation}
+On this portion $\rho\sqrt p\le5/L$, $|Y|\le2p$, and
+$|R|\le p^2$, $|R_X|,|J|\le p$ by \eqref{conic}.
+Up to the first exit we have
+\begin{align}
+ |W-W_0|&\le3\rho p+\rho^2p^2,&
+ |W_0|&\le3\rho p+9\rho^2p^2<p/100,\label{tube-w}\\
+ |D-D_0|&\le10\rho p,&
+ |D-f_c|&\le13\rho p+9\rho^2p^2.\label{tube-d}
+\end{align}
+Indeed $W-W_0=\beta\rho X^2+c\beta\rho/(2b)-\rho^2R$ and
+$D_0=f_c-W_0$. In $D-D_0$ use $|A-1|\le4\rho$ and
+$\rho\sqrt p\le5/L$ for the $XY,Y^2$ terms.
+In particular $0.49p<V<0.51p$.
+Since $p\le2(X+1)^2+3$, $f_c\ge p/(6n^2)$.
+For $|X|\ge4$ we have $f_c\ge p/4$.
+In fact \eqref{tube-d} gives
+\[
+ \frac{|D-f_c|}{f_c}\le
+ \begin{cases}
+ 4(13\rho+9(5/L)^2),& |X|\ge4,\\
+ 6\eps^{-2}(13\rho+153\rho^2),& |X|\le4 ,
+ \end{cases}
+\]
+using $p\le17$ and $n\le1/\eps$ in the second case. Both bounds
+are below $1/2$, so $D\ge f_c/2>0$. Dividing the five terms
+of $E$ in \eqref{identity} by $p^{5/2}$ gives the successive
+absolute bounds $6,4,10,2,3+5/L$. For the last one we use
+$|J(W-W_0)/\rho|\le3p^2+\rho p^3$. Thus $|E|\le100p^{5/2}$.
+
+\noindent\textbf{Step 4. Accumulated error in $U$.}
+Since $D>0$ we may take $X$ as independent variable. Then
+\begin{equation}\label{ode-u}
+ \frac{\dd U}{\dd X}=\frac{G}{D}U+\frac{\rho E}{D V^2},
+ \quad G=2(b-1)X+\rho^2J-\frac{2X(X+(c-1)/2)}{V}.
+\end{equation}
+Let $G_0=-4X(X+(c-1)/2)/p$ and $K=G_0/f_c$.
+In \eqref{tube} we have $|G_0|\le5$ and
+\[
+ |G-G_0|\le 2\rho\sqrt p+\rho^2p+20|W_0|/p
+ \le100\rho\sqrt p+200\rho^2p .
+\]
+Consequently
+\begin{equation}\label{error}
+ \left|\frac{\dd U}{\dd X}-KU\right|
+ \le 10^7 n^4\left(\frac\rho{\sqrt p}+\rho^2\right).
+\end{equation}
+Indeed the coefficient error is bounded by
+$12n^2|G-G_0|/p+360n^4|D-f_c|/p^2$
+and the forcing by $19200n^2\rho/\sqrt p$.
+On $[X_0,X_1]$ the integral of $p^{-1/2}$ is at most
+$2\log(3/\rho)\le100/\eps$, and the length is less than $2/\rho$.
+Hence the integral of the majorant in \eqref{error} is at most
+$10^7 n^4\rho(100/\eps+2)<10^{10}\rho\eps^{-5}<\eps^8$.
+
+The kernel $K$ is positive only on $(-(c-1)/2,0)$, where it
+is at most $(c-1)/2$ since $f_c\ge(c-1)/2$.
+Hence every forward factor $\exp(\int_x^y K)$, $x\le y$,
+is at most $\exp(1/4)<2$.
+Variation of constants now gives
+\begin{equation}\label{propagation}
+ \left|U(X)-\exp\left(\int_{X_0}^X K(t)\dd t\right) U_L\right|
+ \le 2\eps^8.
+\end{equation}
+Thus $|U|<3$. Together with $0.49p<V<0.51p$, this excludes
+a first exit from \eqref{tube} before $X_1$. Since $Y$ stays
+bounded for fixed $n$ and $D\ge f_c/2$, the orbit continues
+up to $X_1$ in finite positive time.
+
+\noindent\textbf{Step 5. First return to the right section.}
+For $|X|\ge 1/(\rho L)$ on this interval we have
+$0.48X^2<Y<0.52X^2$ by \eqref{tube-w}.
+Thus $X-\rho L Y$ changes from positive to negative between
+$1/(\rho L)$ and $4/(\rho L)$. At every zero with $X>0$,
+$Y>0$ and $\dot v=-\ell-\rho^3P(L)Y<0$.
+The derivative of $X-\rho L Y$ in $X$ at such a zero is
+$Y\dot v/D<0$. Since $Y<0$ at $X=0$, the crossing at $X_*$ is
+unique.
+At any hit of $v=-\rho L$ with $Y>0$,
+$\rho^3 |P(-L)|Y\le68\rho L$ by \eqref{tube}.
+Indeed $Y\le p\le 17/(\rho L)^2$ and $|P(-L)|\le 2L^3$.
+Thus $\dot v<0$ there as well. Every zero of $X+\rho L Y$ for
+$X<0$ is a downward crossing, including $X_0$, excluding any
+further such hit.
+It follows that on the open arc where $Y>0$ one has
+$|v|>\rho L$. Where $Y<0$, $V>0$ implies $|Y|<d$, excluding
+$\mathcal B_-$. At $X_*$, $w=L/(\rho X_*)\in[L^2/4,L^2]$,
+so \eqref{change} applies to the actual output.
+
+\noindent\textbf{Step 6. The multiplier at the return.}
+To evaluate the factor in \eqref{propagation} at $X_*$, we use
+\[
+ K=\frac{2X}{f_c}-\frac{4X}{p}
+   =\frac{\dd}{\dd X}\left(2\log\frac{(X+1)^2+n^{-2}}{p}
+                   -4n\arctan(n(X+1))\right).
+\]
+The integral of $K$ over the real line is $-4\pi n$.
+Outside $[X_0,X_*]$, $|K|\le20/p$, so the two omitted
+integrals have total absolute
+value at most $40\rho L$. The exponential factors differ by at
+most $80\rho L$ by the forward bound. Since $|U_L|<1$,
+\eqref{propagation} at the actual $X_*$ gives
+$|U_{\rm ret}-mU_L|\le2\eps^8+80\rho L<\eps^6$.
+\end{proof}
+
+\section{Three cycles through the upper box}
+
+The orbit closes if its initial and returning heights agree on
+the right section. We compare them in the coordinate $U$ using
+the displacement
+\[
+ \D(u)=U_R(u)-U_{\rm ret}(u),\qquad \eps/8\le u\le 1/2 .
+\]
+By Proposition~\ref{outer}, for every input,
+\begin{equation}\label{displacement}
+ \left|\D(u)-\left((1-m)S-\frac{u^2}{2}
+       +m\frac{r_+(u)^2}{2}\right)\right|\le 2\eps^6 .
+\end{equation}
+Here $m$ is the multiplier in \eqref{return}. The error bound
+in \eqref{displacement} includes the entire return through the
+finite plane. Since $16\log2<4\pi<19\log2$ we have
+$32\eps^2\le2^{-19n}<m<2^{-16n}\le2^{-16}$.
+Using \eqref{r-bounds} in \eqref{displacement} gives
+\[
+\begin{array}{ccl}
+\toprule
+ u & \text{sign of }\D & \text{one-sided bound for }\D \\
+\midrule
+ \eps/8 & + & \displaystyle\ge (1-2^{-16})S-\eps^2/128-2\eps^6\\[2pt]
+ \eps/2 & - & \displaystyle\le S-\eps^2/8+2^{-16}\,512\eps^2+2\eps^6\\[2pt]
+ 2\eps & + & \displaystyle\ge -2\eps^2+32\eps^2/8-2\eps^6\\[2pt]
+ 1/2 & - & \displaystyle\le S-1/8+2^{-16}\,25/32+2\eps^6\\
+\bottomrule
+\end{array}
+\]
+Each absolute margin exceeds $\eps^2/64$.
+All four tests use the same field \eqref{field}, with the same
+$\lambda$, $\rho$ and $c$.
+
+\paragraph{Closure and isolation.}
+The backward map from $(u,h)$ to the right section is locally
+an analytic diffeomorphism by transversality. It is injective
+because the forward passage from that section meets the positive
+part of $w=h$ just once before the left exit. On the right section
+$U$ increases strictly with $w$ by \eqref{change}. Thus every
+zero of $\D$ closes an orbit, which meets the right section once
+per circuit by Section~\ref{sec:fast} and Proposition~\ref{outer}.
+
+All intermediate hits and the return to the section are transverse
+and occur in finite time. Uniqueness on each arc implies that the
+local analytic maps agree on overlaps. Hence $\D$ is real analytic
+on a connected interval. Its alternating signs give a zero in
+each of the three open gaps and exclude an identity. The zeros
+are therefore isolated.
+Since $u\mapsto U_R(u)$ is a local analytic coordinate, each such
+zero isolates a fixed point of the first return. The criterion in
+Section~1 gives three distinct limit cycles, disjoint from the
+fourth in $\mathcal B_-$.
+
+\section{Enclosed equilibria and Hausdorff limits}
+
+To determine which equilibria the cycles surround, we first
+locate the zeros of the auxiliary field \eqref{field}. There
+are exactly two finite equilibria,
+\[
+ O=(0,0),\qquad B=(0,-1/(k\rho^3)).
+\]
+Indeed $N=0$ requires $X=0$ or $Y=-c-X$.
+On the latter line,
+\[
+ D=2f_c+(A-1)X+(b-1)X^2-a\rho^2 X(c+X)-k\rho^3(c+X)^2.
+\]
+The difference from $2f_c$ has absolute value at most $10\rho p$,
+since $|c+X|\le3\sqrt p$. This is strictly smaller than
+$2f_c\ge p/(3n^2)$. On $X=0$ one has $D=-Y(1+k\rho^3Y)$.
+
+Each constructed orbit meets $X=0$ exactly twice. Write
+$Y_B=-1/(k\rho^3)$ and recall $d=(c+1)/2$. In order of increasing
+$Y$ the crossings satisfy the following bounds.
+\[
+\begin{array}{lll}
+\toprule
+\text{Orbit} & \text{Lower crossing} & \text{Higher crossing}\\
+\midrule
+\text{Each upper orbit} & -d<Y<0 & Y>0\\
+\text{Lower orbit} & Y<Y_B & Y_B<Y<0\\
+\bottomrule
+\end{array}
+\]
+For an upper orbit the finite part crosses once by $D>0$ and
+\eqref{tube-w} at $X=0$. The passage in $\mathcal B_+$ crosses
+once by the strict decrease of $\xi$. For the lower orbit each
+of its two arcs crosses $\xi=0$ once by Lemma~\ref{thin} and the
+central strip estimate in Section~\ref{sec:fast}.
+At $B$ the height is $w_B=k\rho$. The crossing in Lemma~\ref{thin} has
+$w<h=\rho^2<w_B$ and the fast crossing has
+$w\ge u^2/4\ge\eps^2>w_B$. Here $Y=-1/(\rho^2 w)$ increases with
+$w$. All crossings are transverse. The open interval between
+the crossings of a Jordan curve is precisely its interior on
+this line. Since $Y_B<-d$, all three upper cycles enclose $O$
+alone. They are disjoint and hence nested. The fourth encloses
+$B$ alone.
+
+\paragraph{The two limits in Theorem~\ref{thm}.}
+We check Hausdorff convergence first in the auxiliary coordinates.
+On each compact $X$ interval, \eqref{tube-w} gives uniform
+convergence of the entire outer graph there to $Y=(X^2-1)/2$.
+The endpoints escape on opposite sides. On the remaining outer
+tails $|X|\ge4$ one has $Y\ge X^2/3$ by the same estimate.
+These tails tend uniformly toward $q^+$ as the compact interval
+is enlarged. In either box the embedding is
+\[
+ \iota(X,Y)=\frac{\sigma(v,1,z)}{\sqrt{1+v^2+z^2}},
+ \qquad |v|\le \rho L,\quad |z|\le \rho^2 L^2 .
+\]
+Every point of each upper arc in the box approaches $q^+$
+uniformly, and each arc supplies points tending to $q^+$.
+Together with convergence on compact intervals and the tail
+bound, this proves both Hausdorff inclusions for the complete
+closed parabola. The fourth orbit lies entirely in the lower
+box and shrinks to $q^-$.
+The inverse of $M$ extends by normalization to a homeomorphism of
+the closed hemisphere, fixes both directions and carries the limiting
+parabola to the one in Section~1. The linear map and positive time
+factor preserve isolated periodic orbits. This proves
+Theorem~\ref{thm}.\hfill$\square$
+
+\paragraph{Relation to the local count.}
+Only three of these four cycles approach the complete graphic.
+For all sufficiently large $n$, the common affine reduction in
+Section~2 of the article and its Lemma~2.4 give three distinct
+zeros on one return interval. Since the finite multiplier tends
+to zero, Proposition~3.1 of the article bounds their total
+multiplicity by three. All three zeros are therefore simple.
+The local first return has positive derivative different from
+one, so the three cycles are hyperbolic for all sufficiently
+large $n$. This gives a second proof of sharpness. The fourth
+cycle stays away from the graphic. We draw no conclusion about
+its hyperbolicity or an upper bound for the whole plane.
+
+\end{document}

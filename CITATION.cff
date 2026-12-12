@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you cite this manuscript, use the information below."
+title: "The local cyclicity of the quadratic graphic I₄¹ is three"
+type: article
+authors:
+  - family-names: Lu
+    given-names: Haibo
+    affiliation: Shanghai Institute of Technology
+date-released: 2026-12-12
+repository-code: "https://github.com/h-lu/i41-quadratic-cyclicity"
+url: "https://github.com/h-lu/i41-quadratic-cyclicity/blob/main/I41.pdf"

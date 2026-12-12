@@ -1,0 +1,103 @@
+% All drawings are native TikZ. No EPS converter or shell escape is needed.
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[a4paper,11pt]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.markings}
+\usepackage[hidelinks]{hyperref}
+\usepackage{bookmark}
+\hypersetup{
+ pdftitle={The local cyclicity of the quadratic graphic I4-1 is three},
+ pdfauthor={Haibo Lu},
+ pdfsubject={Limit cycles near a complete graphic with a nilpotent vertex at infinity},
+ pdfkeywords={quadratic vector fields, local cyclicity, return map, saddle-node, entry-exit}}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Lr}{\mathcal L}
+\newcommand{\W}{\mathcal W}
+\newcommand{\D}{\mathcal D}
+\newcommand{\dH}{d_{\mathrm H}}
+\newcommand{\Qcal}{\mathcal Q}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\gr}{\Gamma_{I_4^1}}
+\newcommand{\Hs}{H_{\theta_0}}
+\newcommand{\Hc}{\mathcal H}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\Int}{int}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\title{The local cyclicity of the quadratic graphic
+       \texorpdfstring{$I_4^1$}{I4-1} is three}
+\author{Haibo Lu\\
+\small Shanghai Institute of Technology, Shanghai 201418, People's Republic of China\\
+\small \href{mailto:luhaibo1985@gmail.com}{\texttt{luhaibo1985@gmail.com}}
+\quad \href{https://orcid.org/0009-0000-2717-5968}{ORCID 0009-0000-2717-5968}}
+\date{12 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+In the quadratic graphic $I_4^1$, both branches of an invariant
+parabola join a finite saddle-node to the same nilpotent singularity
+on the equator of the Poincar\'e hemisphere.
+We prove that $I_4^1$ has local cyclicity three under arbitrary
+quadratic perturbations. The upper bound holds for one coefficient
+neighborhood and one Hausdorff radius about the complete graphic.
+The passage at infinity can offset the contraction at the saddle-node.
+Following both halves from a common height, we prove that the logarithm
+of the return derivative has at most two zeros. In the most singular
+case we establish strict concavity in a common parameter on
+the span of three putative zeros, even for arbitrarily long
+passages.
+We construct fields with three hyperbolic cycles converging
+simultaneously to the graphic. The supplement gives another
+sequence with at least four cycles per field. Three approach the
+graphic and a fourth approaches the opposite equatorial point.
+\end{abstract}
+
+\noindent\textbf{Keywords.} Quadratic vector fields, local cyclicity,
+Poincar\'e map, saddle-node, entry--exit relation.
+
+\noindent\textbf{2020 Mathematics Subject Classification.}
+34C07, 34C23, 37G15.
+
+\input{introduction}
+\input{circuit}
+\input{slopes}
+\input{variation}
+\input{observations}
+\input{sharpness}
+\appendix
+\input{finite}
+\input{passage}
+
+\section*{Reproducibility}
+From \texttt{manuscript}, run \texttt{make -j1 verify} to produce
+\texttt{build/I41-complete.pdf} and check the algebraic and
+differential identities, rational inequalities, signs and figure
+data. The build uses GNU Make, grep, latexmk, pdfLaTeX, BibTeX and
+Python~3 with SymPy and pypdf. See \texttt{README.md} for \TeX{}
+packages and versions. The orbit existence arguments are analytic.
+
+\section*{Declarations}
+The author received no specific funding for this research and declares
+no competing interests. The author used OpenAI Codex for mathematical
+exploration, proof drafting, exposition, literature searches, figures,
+programming and consistency checks. The author is responsible for the
+mathematical claims and the manuscript.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

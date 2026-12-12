@@ -1,0 +1,313 @@
+\section{The logarithm of the return derivative}\label{sec:slopes}
+
+Lemma~\ref{lem:capture} reduces the upper bound to counting zeros
+of $\Delta$ on $\W_\theta$. Each through trajectory crosses the
+two sections transversely in finite time, so $T$ is smooth near
+each input even when the times of passage are unbounded on
+$\W_\theta$. To locate the critical points of $\Delta$, we use
+\begin{equation}\label{eq:log}
+ \Lr(h)=\log\big(B'(T(h))T'(h)\big),\qquad
+                  \Delta'(h)=1-\exp\Lr(h).
+\end{equation}
+The map $T$ is the passage at infinity for $H_\theta$. For $B$ we
+need only a small positive derivative and the bounds on derivatives
+of $\log B'$ in \eqref{eq:B}.
+\begin{proposition}\label{prop:count}
+For each fixed $C_B$ there exist $r_0>0$ and $\beta_0>0$ with the
+following property. Let $\|\theta-\theta_0\|<r_0$ and let $B$ be
+a $C^3$ map on a neighborhood of $K_-^\sharp$ satisfying
+$0<B'\le\beta_0$ and the last bound in \eqref{eq:B}.
+Then $\Lr$ has at most two zeros on $\W_\theta$, counted with
+multiplicity, and $\Delta$ has at most three, counted with
+multiplicity.
+\end{proposition}
+
+The proof of Proposition~\ref{prop:count} occupies
+Sections~\ref{sec:slopes}--\ref{sec:observed}. A zero at which the derivatives through order $j$
+vanish counts at least $j+1$ times. Suppose the bound for $\Lr$
+fails for a fixed $C_B$. We can then choose a sequence with
+$\theta\to\theta_0$, $\sup B'\to0$ and three zeros of $\Lr$ at each
+index, allowing repetition up to multiplicity. At each index the
+field and the map $B$ are the same for all three inputs. At any
+such zero,
+\begin{equation}\label{eq:large}
+                 T'(h)=1/B'(T(h))\longrightarrow\infty .
+\end{equation}
+We first express $T'$ in terms of the two halves of the passage
+for each input in $\W_\theta$.
+We then use \eqref{eq:large} to restrict the heights at which a
+zero is possible. All limits in this proof refer to the chosen
+sequence or to subsequences.
+
+\subsection{Two graphs with one initial value}
+
+We seek a section from which the rescaled height increases
+in both time directions. To remove the term $Sz$ of $G$ in
+\eqref{eq:raw} from the numerator of \eqref{eq:graph}, define
+\[
+ \frac{\phi'}{\phi}=\frac S\ell,\qquad \phi(\gamma)=1,\qquad
+ m_0=\frac M{\ell\phi},\qquad
+ N=\frac{R-SM/\ell}{\ell\phi}.
+\]
+With $z=\phi(v)y$, equation \eqref{eq:graph} becomes
+$y_v=yN/(y+m_0)$. At the base field $N'(0)=1$, so $N'>1/2$
+on a sufficiently small chart and $N$ has a unique zero $v_*$
+there. Thus the minimum of $y$ occurs at $v_*$, whereas $\gamma$
+marks the change of transverse stability on the equator. In general
+$v_*\ne\gamma$. The function
+\[
+ s(v)=\int_{v_*}^v N(u)\dd u
+\]
+has a quadratic minimum at $v_*$. Thus
+$t=\sgn(v-v_*)\sqrt{s(v)}$ is an analytic coordinate with analytic
+inverse $v(t)$. Write $S_\pm=s(\pm\delta)$ and set
+$A_\pm(s)=m_0(v(\pm\sqrt s))$. From the common initial value
+$y_0=y(v_*)>0$, the two graphs satisfy
+\begin{equation}\label{eq:half}
+ \frac{\mathrm dy_i}{\mathrm ds}=\frac{y_i}{\D_i},\qquad
+ \D_i=y_i+A_i(s)=\frac{D}{\ell\phi}>0,\qquad
+ y_i(0)=y_0,\qquad 0\le s\le S_i,\quad i\in\{+,-\}.
+\end{equation}
+As $s$ increases, the plus graph runs backward to the input and
+the minus graph forward to the output. In particular
+\[
+ h=\phi(\delta)y_+(S_+),\qquad T(h)=\phi(-\delta)y_-(S_-),
+ \qquad \frac{\mathrm dy_0}{\mathrm dh}>0
+\]
+by Lemma~\ref{lem:order}.
+
+Taylor expansion of $m_0(v(t))$ gives
+\begin{equation}\label{eq:exp}
+ \begin{aligned}
+ A_\pm(s)&=a+bs\ \pm(-d\sqrt{s}+\chi s^{3/2})+\mathcal R_\pm(s),\\
+ |\mathcal R_\pm^{(j)}(s)|&\le C_j s^{2-j}\quad(0\le j\le3,\ s>0),\\
+ a,b,d&\longrightarrow0,\qquad \chi\longrightarrow2\sqrt2 .
+ \end{aligned}
+\end{equation}
+Indeed $M=v^3$ and $v_t(0)=\sqrt2$ at the base. The bounds on the
+remainders are uniform by analyticity in $t$ and the parameters.
+In particular the affine part $a+bs$ is exactly the same on both
+sides.
+
+For the construction of three cycles we shall prescribe the
+equatorial velocity at $\gamma$. To relate it to the coefficients
+at $v_*$, let a subscript $*$ on a function of $v$ denote evaluation
+at $v_*$. With $q_0=1+v_*+\gamma$ and $m_1=v_*^2+v_*\gamma+\gamma^2-\mu_2$,
+\begin{equation}\label{eq:dictionary}
+ \begin{gathered}
+ M_*\left(1-\frac{m_1S_*}{\ell_*q_0}\right)=-\alpha_0,
+       \qquad a=\frac{M_*}{\ell_*\phi_*},\\
+ d=\frac{\sqrt{2/N'_*}}{\ell_*\phi_*}
+ \left[\alpha_1+\frac{M_*}{\ell_*}
+                 \left(-A+\frac{3Cv_*}{q_0}\right)\right].
+ \end{gathered}
+\end{equation}
+Indeed, $N(v_*)=0$ gives $(v_*-\gamma)q_0=S_*M_*/\ell_*$.
+Subtracting $M(\gamma)$ from $M_*$ and substituting this relation
+gives the first identity. For the second line we differentiate $m_0$,
+using $d=-m_0'(v_*)\sqrt{2/N'_*}$. In particular $a$ has the
+sign of $-\alpha_0$. The analysis in $a,b,d$ requires no
+separation condition on the roots of $M$.
+
+\subsection{An integral formula for the slope}
+
+We differentiate with respect to the logarithm of the common
+initial height. Let $E=\log y_0$, $J_i=\partial_E\log y_i$ and
+$l_i=A_i'-b$. Omitting the side index when there is no ambiguity,
+we obtain from \eqref{eq:half}
+\begin{equation}\label{eq:mass}
+ J(0)=1,\quad -J_s=\frac{yJ}{\D^2}=:\omega,\quad
+ J>0,\qquad\int_0^{S_i}\omega\dd s=1-J(S_i)\le1 .
+\end{equation}
+Since $\partial_E y=yJ$, one also has
+\[
+ (\log\partial_E y)_s=\frac{A_i}{\D^2}
+       =\left(\log\frac{y^{1+b}}{\D}\right)_s+\frac{l_i}{\D}.
+\]
+Dividing the derivative of the output with respect to $E$ by that
+of the input gives $T'$. The initial factors cancel since the two
+graphs share $y_0$ and $A_i(0)=a$. We integrate on each side and
+then differentiate the logarithm of the full return derivative.
+Writing $U_\pm=\phi(\pm\delta)y_\pm(S_\pm)^{1+b}/\D_\pm(S_\pm)$,
+we obtain
+\begin{align}
+ \log T'&=\log\frac{U_-}{U_+}
+   +\int_0^{S_-}\frac{l_-}{\D_-}\dd s
+   -\int_0^{S_+}\frac{l_+}{\D_+}\dd s ,\label{eq:first}\\
+ \partial_E\Lr&=\mathcal B
+   +\int_0^{S_+}l_+\omega_+\dd s
+   -\int_0^{S_-}l_-\omega_-\dd s .\label{eq:second}
+\end{align}
+Here $\mathcal B=\partial_E\log(U_-/U_+)+
+(\log B')'(T)T J_-(S_-)$ and
+$\partial_E\log U_i=[J_i(1+b-y_i/\D_i)]_{s=S_i}$.
+The window bounds and \eqref{eq:B} imply
+\begin{equation}\label{eq:endpoints}
+ |\log(U_-/U_+)|\le C,\qquad
+ |\mathcal B|\le C(J_+(S_+)+J_-(S_-)).
+\end{equation}
+For each fixed input, $\D_i$ has a positive lower bound that
+persists in a neighborhood of the input. We may therefore
+differentiate under the integrals since the only possible
+singularity of $l_i$ is integrable. In fact
+\begin{equation}\label{eq:l}
+ l_\pm=\pm\left(-\frac{d}{2\sqrt s}
+                  +\frac{3\chi}{2}\sqrt s\right)+O(s).
+\end{equation}
+If $d\le0$, then $l_+\ge0$ and $l_-\le0$ on a sufficiently
+small chart by \eqref{eq:l}. Both signed integrals in
+\eqref{eq:first} are nonpositive, so \eqref{eq:endpoints}
+bounds $T'$ from above, contradicting \eqref{eq:large}.
+We may therefore assume $d>0$.
+
+\subsection{An estimate away from small denominators}
+
+A lower bound on the denominators in \eqref{eq:half} gives the
+following estimate for $T'$. We use it in each of the three cases
+distinguished by the size and sign of $a/d^2$.
+
+\begin{lemma}\label{lem:bounded}
+Along a sequence of inputs in $\W_\theta$ with $\theta\to\theta_0$,
+suppose $|a|\le C y_0$, $y_0+a\ge c_0 y_0$ for some $c_0>0$,
+and $d/\sqrt{y_0}\to0$. Then $T'$ stays bounded.
+\end{lemma}
+
+\begin{proof}
+We consider subsequences on which either $y_0\to0$ or $y_0$ is
+bounded below by a positive constant.
+
+\noindent\emph{Case 1.} If $y_0\to0$, we may pass to a further
+subsequence with $a/y_0\to k>-1$. Set $s=y_0 u$ and $y=y_0 Y$.
+On bounded $u$ intervals
+$A_i(y_0u)/y_0\to k$ uniformly by \eqref{eq:exp}.
+The limiting equation is
+\[
+             Y'=\frac{Y}{Y+k},\qquad
+             Y(0)=1,\qquad u=Y-1+k\log Y .
+\]
+Here $Y+k>0$ and $Y/u\to1$ at infinity. Continuous dependence up
+to a large fixed $u=L$ gives $\D_i\ge c_L y_0$ on $[0,Ly_0]$
+and $y(Ly_0)>Ly_0/2$. For $s\ge Ly_0$, \eqref{eq:exp} gives
+$|A_i|/s<1/8$ for sufficiently large $L$ on our small chart.
+At $y=s/2$ the slope is then at least $4/5$, so $y\ge s/2$
+persists.
+
+\noindent\emph{Case 2.} If $y_0$ is bounded below, then
+$|A_i|\le o(y_0)+s/8$, and comparison gives $y\ge y_0+s/2$.
+
+In either case $\D_i\ge c(y_0+s)$. Thus the absolute integrals
+in \eqref{eq:first} are bounded by
+\[
+             C\int_0^{S_i}\frac{|d|/\sqrt s+\sqrt s}{y_0+s}\dd s
+                  \le C'\left(1+\frac {|d|}{\sqrt{y_0}}\right).
+\]
+Every subsequence has a further subsequence of one of these types.
+The integral bounds and \eqref{eq:endpoints} exclude unbounded $T'$.
+\end{proof}
+
+\subsection{Two cases with a common crossing direction}
+
+For $d>0$ the cases depend on the ratio $a/d^2$. We may pass to
+a subsequence on which $|a|/d^2$ stays bounded, $a/d^2\to-\infty$
+or $a/d^2\to+\infty$. In the first two cases we show that at
+every selected zero
+\begin{equation}\label{eq:cross}
+                          \partial_E\Lr<0 .
+\end{equation}
+The terms proportional to $d$ in \eqref{eq:second} are negative
+on both sides. We estimate the mass of $\omega_i\dd s$ near
+$s=0$ to bound the magnitude of their combined contribution
+away from zero.
+
+\paragraph{Case 1. Bounded $|a|/d^2$.}
+At a selected zero $y_0=O(d^2)$, since a subsequence with
+$y_0/d^2\to\infty$ would satisfy Lemma~\ref{lem:bounded}.
+For a sufficiently large fixed $L$,
+\[
+ A_+<0\quad(Ld^2\le s\le2Ld^2),\qquad
+ |A_+|/s<1/8\quad(Ld^2\le s\le S_+).
+\]
+Indeed, on the first interval $d\sqrt s\ge\sqrt L\,d^2$ dominates
+$|a|$ and the other terms are $o_L(d^2)$. The second inequality
+follows by dividing \eqref{eq:exp} by $s$.
+On $[0,2Ld^2]$, $y_+=O_L(d^2)$ because its slope is at most two
+once $y_+>2\max|A_+|$ there. Thus on $[Ld^2,2Ld^2]$,
+$y_+/\D_+^2\ge 1/y_+\ge c_L/d^2$. From \eqref{eq:mass},
+\[
+ \int_0^{2Ld^2}\frac d{2\sqrt s}\omega_+\dd s
+ \ge\frac{1-J_+(2Ld^2)}{2\sqrt{2L}}\ge c_L'>0 .
+\]
+
+It remains to control the endpoint term and the terms of order
+$\sqrt s$ in \eqref{eq:l}. We show that $J_i(s_1)\to0$ on both
+sides for every sufficiently small fixed $s_1>0$.
+On the plus side $y_s\ge1$ on
+$[Ld^2,2Ld^2]$, so $y_+(2Ld^2)\ge Ld^2$.
+Thereafter $s/2\le y_+\le C_L s$ by comparison, and
+$\int_{2Ld^2}^{s_1}y_+/\D_+^2\dd s$ diverges logarithmically.
+On the minus side, $m_0=v^3/(\ell\phi)$ at the base with $v_* =0$,
+so the uniform limit of $A_-$ is negative for $0<s\le s_1$ and
+zero at $0$. Thus $e_1=\max_{[0,s_1]}\max(A_-,0)\to0$.
+Positivity of $\D_-(s_1)$
+bounds $y_-(s_1)$ away from zero. Changing variables gives
+\[
+ \int_0^{s_1}\frac{y_-}{\D_-^2}\dd s
+ =\int_{y_0}^{y_-(s_1)}\frac{\dd y}{y+A_-(s(y))}
+ \ge \log\frac{y_-(s_1)+e_1}{y_0+e_1}\longrightarrow\infty .
+\]
+By \eqref{eq:mass} the divergence on each side gives
+$J_i(s_1)\to0$. Consequently $\mathcal B\to0$ by
+\eqref{eq:endpoints}. Splitting the integral at $s_1$ gives
+\[
+ \limsup\int_0^{S_i}\sqrt{s}\,\omega_i\dd s
+ \le \sqrt{s_1}+\limsup\sqrt{S_i}J_i(s_1)=\sqrt{s_1}.
+\]
+Letting $s_1\downarrow0$ shows that these moments tend to zero.
+The negative contribution on the plus side therefore proves
+\eqref{eq:cross}.
+
+\paragraph{Case 2. $a/d^2\to-\infty$.}
+At a selected zero put $D_0=y_0+a>0$. Since $y_0>|a|\gg d^2$,
+Lemma~\ref{lem:bounded} implies $D_0/y_0\to0$ and hence $y_0\to0$.
+We first show that $\D_i\ge D_0/2$ even when $D_0$ is very small.
+With $t=\sqrt s$ on each side, wherever $\D_i\le D_0$ we have
+\[
+ \frac{\mathrm d\D_i}{\mathrm dt}
+       =2t\,y/\D_i\mp d+O(|b|t+t^2)\ge t\,y_0/D_0-d .
+\]
+Starting at the last level $\D_i=D_0$, the largest possible drop
+is bounded by the integral of $(d-t y_0/D_0)_+$, namely
+$d^2D_0/(2y_0)=o(D_0)$.
+
+By $d^2=o(y_0)$ and \eqref{eq:exp},
+$A_i\le y_0/8+s/8$, so $y\ge y_0+s/2$ by comparison.
+Indeed $d\sqrt{s}\le \tfrac{d}{2\sqrt{y_0}}(y_0+s)$, and at the
+comparison line $y/\D_i\ge 4/5$. Moreover
+$\D_i\ge s/4$ for $s\ge Ly_0$ with $L$ fixed and large.
+Only the terms $d/(2\sqrt s)$ can contribute positively to the
+signed integrals in \eqref{eq:first}. Splitting at $Ly_0$ bounds
+their sum by $C(d\sqrt{y_0}/D_0+d/\sqrt{y_0})$. Since
+$d/\sqrt{y_0}\to0$, we conclude from \eqref{eq:large} that
+\begin{equation}\label{eq:negative}
+                  d\sqrt{y_0}/D_0\longrightarrow\infty .
+\end{equation}
+To use \eqref{eq:negative} in the derivative formula, we estimate
+the mass on $0\le s\le D_0^2/y_0$. There we have
+$y\le y_0\exp(2D_0/y_0)=y_0+O(D_0)$ and
+$A_i-a=O(D_0)$. Hence $\D_i\le C D_0$ there, and
+$\int y/\D_i^2\dd s$ on that interval is bounded below by a positive
+constant. So is its $\omega_i$ mass by \eqref{eq:mass}.
+Since $1/\sqrt s\ge\sqrt{y_0}/D_0$ throughout that interval,
+the negative terms in \eqref{eq:second} involving $d$ have combined
+magnitude at least $c d\sqrt{y_0}/D_0$. All other terms stay bounded.
+This proves \eqref{eq:cross} by \eqref{eq:negative}.
+
+\paragraph{Consequence for the zero count.}
+Since $E_h>0$, \eqref{eq:cross} gives a simple downward crossing
+of $\Lr$ in $h$. The estimates apply to any sequence of zeros.
+Thus in either case every zero eventually has this orientation,
+since otherwise we could select exceptions along a subsequence.
+Between two downward crossings $\Lr$ would have to return from
+negative to positive values. At the first intervening zero its
+derivative would be nonnegative. Hence there is at most one
+simple zero. It remains to consider $a/d^2\to+\infty$.
