@@ -1,0 +1,22 @@
+PASS field, parabola, slice determinant, chart and finite origin
+PASS scalar graphs, coefficient dictionary and slope integrals
+PASS common phase and exact affine reference, including b=0
+PASS full third-order phase transport, scaling and moving inner cut
+PASS terminal event through order three and physical composition
+PASS damping, curvature margins and terminal exponents
+PASS model residues, scale, four rational signs and critical points
+PASS cubic realization, the two clocks and both outer graphs
+PASS outer variation, conversion and gain calibration
+PASS finite equilibrium equation and double root at zero drift parameters
+PASS 97 exact checks. Analytic arguments are in the paper.
+PASS pullback, both nullclines, both signed clocks and energies
+PASS conic cancellation, exact transport, section conversion and gain
+PASS elementary bounds for the scales and the exponential
+PASS two small-height passages, fast arcs and lower sign change
+PASS port conversion, tube, integrable error, return and equilibria
+PASS e/8   + D/e^2 >= 3298467774463/140737488355328 > 1/64
+PASS e/2   - D/e^2 >= 12094627905535/140737488355328 > 1/64
+PASS  2e   + D/e^2 >= 281474976710655/140737488355328 > 1/64
+PASS 1/2   - D/e^2 >= 295119753283635249151/140737488355328 > 1/64
+Profile roots for the plot: 0.111597370538, 0.978683611627, 0.998753111888
+PASS profile sampling, mesh refinement and bisection residuals

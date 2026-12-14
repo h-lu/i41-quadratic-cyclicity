@@ -1,72 +1,77 @@
-# The local cyclicity of the quadratic graphic I₄¹ is three
+# Local cyclicity three for a quadratic realization of I₄¹ on an invariant parabola
 
-Extract `I41-source.zip` into an empty directory. Run the commands below from `manuscript/`, which contains this README and the Makefile. The article and supplement have separate TeX entry points. The default build joins both parts into one PDF, preserving each numbering scheme. No Git checkout, shell escape, network access or external data files are required once the dependencies are installed.
+Haibo Lu · Shanghai Institute of Technology · 15 December 2026
 
-## Clean offline reproduction
+This source archive builds one A4 article. The sole entry point is [main.tex](main.tex). It includes the four-cycle construction as Appendix C. All plots, data, references and checks are included. With the dependencies installed, the build works offline without a Git checkout or shell escape.
 
-    sha256sum -c SHA256SUMS
-    make -j1 verify
-    sha256sum build/I41-complete.pdf
+## Rebuild and verify
 
-The complete paper is `build/I41-complete.pdf`. The reference build has 29 article pages and 8 supplement pages (PDF labels S1 through S8). `checks/assemble.py` compares each combined page's content stream and link targets with its part. It keeps the article and supplement destinations separate, including two different equations numbered (1.1). The reference build checks 276 link targets. The comparison of external links checks the URI strings offline.
+Extract `I41-candidate-source.zip` into an empty directory and enter `manuscript/`. Run all commands in this README there. To build just the paper, run `make pdf`. The PDF is `build/main.pdf`.
 
-GNU Make, grep, latexmk, pdfLaTeX and BibTeX are used with Latin Modern, AMS packages, mathtools, geometry, microtype, TikZ/PGF, hyperref, bookmark and booktabs. The figures and plot data are included. The Python dependencies are pypdf for assembly and SymPy for algebra. The tested versions are Python 3.14.4, pypdf 6.18.0 and SymPy 1.14.0. The Makefile checks the final TeX and BibTeX logs for warnings, missing references or glyphs, and overfull or underfull boxes. The two `sha256sum` commands check the supplied source files and print the PDF digest for comparison below.
+For the complete checks use GNU Make, grep, diff, sha256sum, latexmk, pdfLaTeX, BibTeX and Python 3 with the versions of SymPy and pypdf in [requirements.txt](requirements.txt). If needed, prepare a Python environment with `python3 -m venv .venv`, `. .venv/bin/activate` and `python3 -m pip install -r requirements.txt` before going offline. TeX requires Latin Modern, the AMS packages, mathtools, geometry, microtype, TikZ/PGF, hyperref, bookmark and booktabs.
 
-- `make parts` builds the two component PDFs using TeX alone.
-- `make check` also assembles and checks the complete PDF and final logs.
-- `make verify` additionally runs both algebra scripts and checks the figure data.
-- `make clean` removes the generated PDFs and TeX work files, including `build/main.bbl`. For an independent check, extract the archive into a new empty directory.
+```sh
+sha256sum -c SHA256SUMS
+make -j1 verify
+sha256sum build/main.pdf
+```
 
-To produce the same PDF manually in a fresh copy, run
+The first command checks all supplied files except the manifest itself. The reference build has 37 pages, numbered 1–37. Its SHA-256 digest is
 
-    export TZ=UTC SOURCE_DATE_EPOCH=1797033600 FORCE_SOURCE_DATE=1
-    mkdir -p build
-    pdflatex -no-shell-escape -halt-on-error -interaction=nonstopmode -output-directory=build main.tex
-    bibtex build/main
-    pdflatex -no-shell-escape -halt-on-error -interaction=nonstopmode -output-directory=build main.tex
-    pdflatex -no-shell-escape -halt-on-error -interaction=nonstopmode -output-directory=build main.tex
-    pdflatex -no-shell-escape -halt-on-error -interaction=nonstopmode -output-directory=build four-cycles.tex
-    pdflatex -no-shell-escape -halt-on-error -interaction=nonstopmode -output-directory=build four-cycles.tex
+```
+a7795ccc85d9a99c990d5b10a32cee6f0a6dfd60b23bd23fe3522244fa216324
+```
 
-    python3 -B checks/assemble.py
+The reference environment uses TeX Live 2025 on Debian, pdfTeX 1.40.28, BibTeX 0.99d, latexmk 4.87, PGF 3.1.11a, GNU Make 4.4.1, Python 3.14.4, pypdf 6.18.0, SymPy 1.14.0 and mpmath 1.3.0. The clock settings below fix PDF timestamps. Different TeX or font versions can change page breaks, the number of link annotations and the binary digest.
 
-The SHA-256 digest of the combined PDF in the reference environment is
+- `make check` builds the PDF, checks the final TeX and BibTeX logs and runs [the document checks](checks/document.py). These check A4 dimensions, page anchors, bookmarks, label destinations, references between the article and Appendix C, and the URI strings against the sources. They do not visit external sites.
+- `make -j1 verify` also runs both algebra scripts and the plot checks. It compares their combined output in `build/check-output.txt` with [expected-check-output.txt](expected-check-output.txt).
+- `make clean` removes generated files, including the bibliography and the check output. For an independent build, use a fresh extraction.
 
-    0dca2bb930587994f819bf9bf0fb7d6ba2f0f6906ecb18c67145ed61c1cab840
+To compile manually in a fresh copy, use
 
-The clock settings fix PDF metadata. TeX and font versions can affect pagination and binary output. The reference environment uses TeX Live 2025 on Debian, pdfTeX 1.40.28, BibTeX 0.99d, latexmk 4.87 and PGF 3.1.11a.
+```sh
+export TZ=UTC SOURCE_DATE_EPOCH=1797292800 FORCE_SOURCE_DATE=1
+mkdir -p build
+pdflatex -no-shell-escape -halt-on-error -interaction=nonstopmode -output-directory=build main.tex
+bibtex build/main
+pdflatex -no-shell-escape -halt-on-error -interaction=nonstopmode -output-directory=build main.tex
+pdflatex -no-shell-escape -halt-on-error -interaction=nonstopmode -output-directory=build main.tex
+```
 
-## Article algebra and figures
+## The local count and the figures
 
-    python3 -B checks/identities.py
-    python3 -B figures/profile.py --check
+[Theorem 1.1](introduction.tex) concerns the marked graphic at the field in (1.1) under arbitrary quadratic perturbations. Read `circuit.tex`, `slopes.tex`, `variation.tex` and `observations.tex` for the upper bound. Appendix A (`finite.tex`) proves the finite passage lemma. Section 6 (`sharpness.tex`) and Appendix B (`passage.tex`) give the independent construction of three simultaneous hyperbolic cycles.
 
-Only the first of these two commands needs SymPy. The expected article algebra count is 94. An invalid identity or comparison stops the script with an error.
+```sh
+python3 -B checks/identities.py
+python3 -B figures/profile.py --check
+```
 
-| Source | Equations and estimates checked |
+The first script performs 97 exact checks.
+
+| Functions | Calculations |
 | --- | --- |
-| `geometry`, `scalar_graphs` | Original field and marked point, affine and time changes, slice determinant, chart, finite singularity, height equation, Taylor coefficients and slope integrals |
-| `common_phase`, `variations` | Affine phase including the limit at zero linear coefficient, differentiated equations, scaled variables, implicit event at the inner section through third order |
-| `terminal`, `bounds` | Derivatives at the terminal section, composition with the observation, signs and rational margins in the damping and integral estimates |
-| `model`, `realization`, `finite_gain` | Residues, action scaling, four rational test signs, critical points, quadratic realization, fast and slow equations, both outer graphs, transverse variation and gain |
+| `geometry`, `finite_equilibria` | Field, parabola, affine and time changes, determinant, chart, finite origin and the quadratic equilibrium equation and its double root in Section 2.1 |
+| `scalar_graphs`, `common_phase`, `variations` | Height and slope identities, the affine parameter including the zero linear coefficient, scaled variables and derivatives at the moving section |
+| `terminal`, `bounds` | Terminal derivatives, composition, signs and rational margins in the damping and curvature estimates |
+| `model`, `realization`, `finite_gain` | Residues, action scale, test signs, critical points, the two clocks, outer graphs, transverse equation and gain |
 
-The symbolic script works with exact expressions. It does not parse TeX or prove estimates on solution intervals, the topological capture argument or convergence. These arguments are in the article. The proof gives no numerical coefficient radius or Hausdorff radius.
+Figure 1 is a schematic. Figure 2 plots (6.3) using equally spaced angles with `r = sin(angle)^2`. The two panels start at 0.08 and 0.965 and include the limit at 1. The second script checks chord errors on a doubled mesh, the bisection residuals for the dots and agreement with `figures/profile-data.tex`. Use `make figures` to regenerate those data. The proof of simplicity in Lemma 6.1 is analytic.
 
-Figure 1 is a schematic. Figure 2 uses the explicit function in (6.3), with samples equally spaced in the angle for which `r = sin(angle)^2`. The two panels begin at 0.08 and 0.965 and include the limit at 1. The script checks the chord midpoint errors on a doubled mesh in plot coordinates, the bisection residuals for the illustrative dots, and agreement with `figures/profile-data.tex`. The exact sign and simplicity argument in Lemma 6.1 is independent of this plot. Running `make figures` regenerates the drawing data.
+## The explicit four-cycle sequence
 
-## Supplement algebra and uniform margins
+[Theorem C.1](four-cycles.tex) uses a different sequence. Equations (C.1)–(C.3) fix one field for every positive integer n. Sections C.2–C.5 prove existence and isolation. Section C.6 identifies the equilibria and the two Hausdorff limits. Only the final paragraph uses Proposition 3.1 for eventual hyperbolicity of the three cycles approaching the marked graphic.
 
-    python3 -B checks/four_cycles.py
-    python3 -B checks/four_cycles.py --field 1
+```sh
+python3 -B checks/four_cycles.py
+python3 -B checks/four_cycles.py --field 1
+```
 
-The optional second invocation also prints all twelve coefficients of (1.3) in the original time for the indicated positive integer, using exact arithmetic in the field generated by the square root of three. Small values of the integer are easiest to inspect. Machine rounding can erase the perturbation.
+The optional second command also prints all twelve coefficients in (C.3) for n = 1, in the original time and in exact arithmetic over the rationals extended by √3. Small indices are easiest to inspect. Floating-point rounding can erase the perturbation.
 
-The supplementary script starts with (1.2), pulls it back by the given matrix, differentiates the two signed charts and the conic, checks (4.4), (4.5), (4.9) and the primitive of the gain, and compares rational bounds in Sections 2–6. The bounds use ε ≤ 1/4096, ρ = ε³² and n√ε ≤ 1/64. Powers of ε are removed from the inequalities before using their extremal values. Bounds on log 2 and π follow from the series for atanh(1/3) and atan(1/2) + atan(1/3). Expect four signed lower bounds for the displacement divided by ε², each strictly above 1/64, with signs +, −, +, −. None of this requires integrating a stiff numerical orbit.
+For fixed n the code omits subscripts n on coefficients, h and ρ. It uses ordinary letters for the sans-serif quantities, `B` for the image of the equilibrium O₋ under the inverse coordinate change and later for the chart factor Z with subscript σ, and `D` in the sign output for the displacement Δₙ. The four sign tests occur after (C.21).
 
-These are auxiliary calculations on explicit formulas. They do not parse TeX, certify solution domains or replace the proofs of return, isolation and convergence.
+The script pulls back (C.2), checks the two signed charts and energies, the section conversion (C.13), the cancellation (C.14), the transport equation (C.18) and the primitive of the gain. The rational bounds use ε ≤ 1/4096, ρₙ = ε³² and n√ε ≤ 1/64. Bounds on log 2 and π use the series for atanh(1/3) and atan(1/2) + atan(1/3). The four lower bounds for the signed displacement divided by ε² exceed 1/64, with signs +, −, +, −.
 
-## Reading guide
-
-Read `introduction.tex`, `circuit.tex`, `slopes.tex`, `variation.tex` and `observations.tex` in order for the upper bound. The proof of the finite passage lemma is in `finite.tex` (Appendix A). The lower bound uses `sharpness.tex` and `passage.tex` (Appendix B). The references are in `references.bib`.
-
-Theorem 1 of the supplement is the example discussed after Theorem 1.1 of the article. Its sequence differs from the one in Section 6 of the article. Equations (1.1)–(1.3) of the supplement fix all coefficients before any initial value is chosen. Sections 2–5 prove existence and isolation for both returns. Section 6 identifies the two enclosed equilibria and the Hausdorff limits. The four-cycle existence proof is independent of the article. Only the final paragraph of the supplement uses the article's multiplicity bound to infer eventual hyperbolicity of the three upper cycles.
+These scripts check explicit expressions. They do not parse the mathematics from TeX, certify solution domains, integrate sample orbits or establish the analytic arguments for existence, isolation, convergence and the uniform local count.

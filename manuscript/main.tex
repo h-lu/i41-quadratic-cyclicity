@@ -4,7 +4,7 @@
 \ifdefined\pdftrailerid\pdftrailerid{}\fi
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
-\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
 \usepackage[margin=27mm]{geometry}
 \usepackage{microtype}
 \usepackage{tikz}
@@ -12,10 +12,10 @@
 \usepackage[hidelinks]{hyperref}
 \usepackage{bookmark}
 \hypersetup{
- pdftitle={The local cyclicity of the quadratic graphic I4-1 is three},
+ pdftitle={Local cyclicity three for a quadratic realization of I\unichar{8324}\unichar{185} on an invariant parabola},
  pdfauthor={Haibo Lu},
  pdfsubject={Limit cycles near a complete graphic with a nilpotent vertex at infinity},
- pdfkeywords={quadratic vector fields, local cyclicity, return map, saddle-node, entry-exit}}
+ pdfkeywords={quadratic vector fields, local cyclicity, invariant parabola, return map, saddle-node, entry-exit}}
 \numberwithin{equation}{section}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
@@ -38,37 +38,37 @@
 \DeclareMathOperator{\Int}{int}
 \setlength{\emergencystretch}{1em}
 \raggedbottom
-\title{The local cyclicity of the quadratic graphic
-       \texorpdfstring{$I_4^1$}{I4-1} is three}
+\title{Local cyclicity three for a quadratic realization of
+       $I_4^1$ on an invariant parabola}
 \author{Haibo Lu\\
 \small Shanghai Institute of Technology, Shanghai 201418, People's Republic of China\\
 \small \href{mailto:luhaibo1985@gmail.com}{\texttt{luhaibo1985@gmail.com}}
 \quad \href{https://orcid.org/0009-0000-2717-5968}{ORCID 0009-0000-2717-5968}}
-\date{12 December 2026}
+\date{15 December 2026}
 
 \begin{document}
 \maketitle
 \begin{abstract}
-In the quadratic graphic $I_4^1$, both branches of an invariant
-parabola join a finite saddle-node to the same nilpotent singularity
-on the equator of the Poincar\'e hemisphere.
-We prove that $I_4^1$ has local cyclicity three under arbitrary
-quadratic perturbations. The upper bound holds for one coefficient
-neighborhood and one Hausdorff radius about the complete graphic.
-The passage at infinity can offset the contraction at the saddle-node.
-Following both halves from a common height, we prove that the logarithm
-of the return derivative has at most two zeros. In the most singular
-case we establish strict concavity in a common parameter on
-the span of three putative zeros, even for arbitrarily long
-passages.
-We construct fields with three hyperbolic cycles converging
-simultaneously to the graphic. The supplement gives another
-sequence with at least four cycles per field. Three approach the
-graphic and a fourth approaches the opposite equatorial point.
+We study a quadratic field in which the two branches of an
+invariant parabola join a finite saddle-node to a nilpotent
+singularity of multiplicity four at infinity. We prove that this
+realization of $I_4^1$ has local cyclicity three under arbitrary
+quadratic perturbations. The bound holds for one coefficient
+neighborhood and one Hausdorff radius about the entire graphic
+on the Poincar\'e hemisphere. We attain it with three simultaneous
+hyperbolic limit cycles.
+Expansion at infinity can offset contraction at the saddle-node.
+We follow both halves of the passage at infinity from a common
+height and show that the logarithm of the return derivative has
+at most two zeros. For arbitrarily long passages in the most
+singular case, we prove strict concavity in a common parameter
+on the span of three putative zeros. Along a different explicit
+sequence, three cycles approach the graphic while a fourth
+approaches the opposite equatorial point.
 \end{abstract}
 
 \noindent\textbf{Keywords.} Quadratic vector fields, local cyclicity,
-Poincar\'e map, saddle-node, entry--exit relation.
+invariant parabola, saddle-node, entry--exit relation.
 
 \noindent\textbf{2020 Mathematics Subject Classification.}
 34C07, 34C23, 37G15.
@@ -82,22 +82,25 @@ Poincar\'e map, saddle-node, entry--exit relation.
 \appendix
 \input{finite}
 \input{passage}
+\input{four-cycles}
 
 \section*{Reproducibility}
-From \texttt{manuscript}, run \texttt{make -j1 verify} to produce
-\texttt{build/I41-complete.pdf} and check the algebraic and
-differential identities, rational inequalities, signs and figure
-data. The build uses GNU Make, grep, latexmk, pdfLaTeX, BibTeX and
-Python~3 with SymPy and pypdf. See \texttt{README.md} for \TeX{}
-packages and versions. The orbit existence arguments are analytic.
+\addcontentsline{toc}{section}{Reproducibility}
+The proofs are analytic. The source package includes optional
+scripts that check selected algebraic and differential identities
+and rational bounds, verify the four sign estimates in
+Appendix~\ref{app:four} and reproduce Figure~\ref{fig:profile}.
 
 \section*{Declarations}
+\addcontentsline{toc}{section}{Declarations}
 The author received no specific funding for this research and declares
 no competing interests. The author used OpenAI Codex for mathematical
 exploration, proof drafting, exposition, literature searches, figures,
 programming and consistency checks. The author is responsible for the
 mathematical claims and the manuscript.
 
+\phantomsection
+\addcontentsline{toc}{section}{References}
 \bibliographystyle{plain}
 \bibliography{references}
 \end{document}

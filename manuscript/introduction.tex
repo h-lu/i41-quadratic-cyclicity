@@ -1,19 +1,22 @@
 \section{Introduction}\label{sec:introduction}
 
-An invariant parabola closes up on the Poincar\'e hemisphere to
-form the quadratic graphic $I_4^1$. One branch runs from infinity
-to a finite saddle-node. The other leaves the saddle-node and
-returns to the same point at infinity. How many limit cycles of
-one nearby quadratic field can follow this entire circuit?
-We prove that the maximum is three.
+How many limit cycles of a single quadratic field can bifurcate
+from a circuit that passes through a saddle-node and a nilpotent
+point at infinity? We answer this question for the realization
+of $I_4^1$ on the invariant parabola of the field $F_*$ below.
+One branch runs from infinity to the saddle-node. The other
+returns to the same point at infinity. We prove that the maximum
+is three when all twelve coefficients may vary.
 
-This question belongs to the programme of Dumortier, Roussarie and
-Rousseau \cite{DRR94} on finiteness for quadratic systems.
-Rousseau \cite[\S4.7, p.~39]{R02} lists $I_4^1$ and $I_2^1$ among
-the graphics with a nilpotent point of multiplicity four.
-Huzak and Kristiansen \cite[p.~3]{HK26} point to Figure~8
-of \cite{DRR94} for both graphics. We give the corresponding
-parameter values in Section~\ref{sec:circuit}.
+Dumortier, Roussarie and Rousseau \cite{DRR94} proposed to bound
+the number of limit cycles of quadratic systems by proving finite
+cyclicity for a list of graphics. Rousseau
+\cite[\S4.7, p.~39 of the lecture notes]{R02} groups $I_4^1$ and
+$I_2^1$ among those with a nilpotent point of multiplicity four.
+We use the realizations described by Huzak and Kristiansen
+\cite[v1, pp.~3, 26]{HK26}. To attain the bound we approach
+$I_4^1$ along a family of $I_2^1$ graphics for which the entire
+finite arc is regular.
 
 \subsection{The complete graphic and its local cyclicity}
 
@@ -89,55 +92,68 @@ $\gamma_1,\gamma_2,\gamma_3$ satisfying
 Hence $\operatorname{Cycl}_{\Qcal_2}(\gr,F_*)=3$.
 \end{theorem}
 
+\paragraph{The base field and its perturbations.}
+We fix the pair $(\gr,F_*)$ throughout, without assuming that
+every realization of $I_4^1$ reduces to this pair by an affine
+change of coordinates and a positive time rescaling.
+Vulpe \cite[Main Theorem]{V24} classifies nondegenerate quadratic
+systems admitting an invariant parabola. Any quadratic system with
+such a parabola has at most one limit cycle in the plane
+\cite[Theorem~1.1]{GG23}. Thus perturbations realizing the bound
+in Theorem~\ref{thm:main} necessarily break this invariance.
+
 \paragraph{Which cycles count?}
-Yu and Han \cite[p.~292]{YH11} cite the classical examples of
+Section~\ref{sec:sharpness} constructs three hyperbolic cycles
+directly. A different sequence $F_n\to F_*$ in
+Theorem~\ref{thm} shows why the Hausdorff condition is needed.
+For every $n\ge1$, three nested limit cycles surround the origin
+alone and a fourth surrounds only the other equilibrium.
+The first three converge to $\gr$ and the fourth to $\{-q_*\}$.
+Since $\dH(\{-q_*\},\gr)>0$, Theorem~\ref{thm:main} gives
+$n(F_n,\delta)=3$ for each sufficiently small fixed $\delta>0$
+and all sufficiently large $n$. Thus no coefficient neighborhood
+of $F_*$ admits a whole-plane bound of three.
+
+The $(3,1)$ distribution occurs in the examples of
 Chen and Wang \cite{CW79} and Shi \cite[pp.~1051, 1056]{Shi79}
-in which three limit cycles surround one focus and a fourth
-surrounds another. Yu and Han's own construction
-\cite[p.~296, Fig.~3]{YH11} gives the same $(3,1)$ distribution
-by perturbing an integrable quadratic system with two centers.
-
-Theorem~1 of the supplement gives an explicit sequence $F_n\to F_*$
-such that for every integer $n\ge1$ the field $F_n$ has at least
-four limit cycles. Three are nested around the origin alone and converge
-simultaneously to $\gr$ in Hausdorff distance. A fourth surrounds
-only the other equilibrium and converges to $\{-q_*\}=\{(0,-1,0)\}$.
-Since $\dH(\{-q_*\},\gr)>0$, only the first three of these four
-enter the local count for each sufficiently small fixed $\delta>0$
-and all sufficiently large $n$. Theorem~\ref{thm:main} then gives
-$n(F_n,\delta)=3$.
-
-Thus no coefficient neighborhood of $F_*$ admits a whole-plane
-bound of three. The example gives only a lower bound in the plane.
-The supplement proves existence and isolation independently.
-Its final paragraph uses the multiplicity bound in
-Proposition~\ref{prop:count} to deduce eventual hyperbolicity of the
-three cycles approaching $\gr$.
-Section~\ref{sec:sharpness} proves sharpness along a different sequence.
+discussed by Yu and Han \cite[p.~292]{YH11}. Yu and Han also
+obtain it by perturbing an integrable quadratic system with two
+centers \cite[p.~296, Fig.~3]{YH11}.
 
 \subsection{Contraction at the saddle-node and expansion at infinity}
 
 A trajectory close to the graphic may spend a long time near each
 vertex. Transverse distances contract at the finite saddle-node,
 but the derivative of the passage at infinity can be large enough
-to offset this contraction. Finitely smooth normal forms at a
-saddle-node separate the contraction
-from the regular parts of a return \cite[Section~2]{DIR02}.
-The nature of the second vertex matters. For instance, Rousseau and
-Zhu \cite[Theorem~3.8]{RZ04} prove finite cyclicity for a graphic
-with a passage between parabolic sectors at a nilpotent elliptic
-point of multiplicity three and a central passage at a saddle-node,
-assuming nonlinearity of the regular transition into its node sector.
+to offset this contraction. Dumortier, Ilyashenko and Rousseau
+\cite{DIR02} use saddle-node normal forms to prove finite cyclicity
+for families of graphics. Here we obtain a $C^4$ normal form
+in Appendix~\ref{app:finite} and use it to separate the contraction
+from the regular parts of the return.
+
+The type of the second vertex matters. Zhu and Rousseau
+\cite{ZR02} study graphics through a triple nilpotent point of
+saddle or elliptic type. In quadratic systems finite cyclicity
+is known, for instance, for $I_{12}^1$ and $I_{13}^1$ of saddle
+type \cite{RSZ16} and for the center graphic $I_{14}^1$
+\cite{RR15}. Huzak \cite{H18} uses family blow-up to prove
+finite cyclicity of the degenerate graphic $DF_{2a}$.
+
+Rousseau and Zhu \cite[Theorem~3.8, p.~195]{RZ04} consider a
+central passage at a saddle-node coupled to a passage between
+parabolic sectors at a nilpotent elliptic point of multiplicity
+three. They prove finite cyclicity when the regular transition from the
+nilpotent point into the node sector of the saddle-node is nonlinear.
 
 At the vertex of multiplicity four in $I_4^1$, a trajectory may
 approach the invariant equator on its attracting side, follow it
 past the change of transverse stability and leave on the repelling
 side. An entry--exit relation pairs the points of approach and departure.
-De Maesschalck and Schecter \cite[Theorem~1.1 and Corollary~1.2]{DMS16}
+De Maesschalck and Schecter \cite{DMS16}
 study these relations and the regularity of the associated maps
 for a nonvanishing slow drift.
 
-Huzak and Kristiansen \cite[Theorem~2.4]{HK26} treat a turning
+Huzak and Kristiansen \cite[v1, Theorem~2.4]{HK26} treat a turning
 point where the limiting slow flow has a quadratic zero ($n=1$).
 Their condition (2.7) requires $\lambda_0+\lambda_1 u-u^2\le -c$
 for all real $u$, with $c>0$ uniform over the parameter set.
@@ -145,13 +161,15 @@ Under their hypotheses, including the matching condition (2.12)
 on the prescribed input interval, the transition is the limiting
 entry--exit map plus a correction that is $C^k$ in the input,
 $\epsilon$ and $\epsilon\log(1/\epsilon)$ for any prescribed finite
-$k$. They apply this result to their model (6.1) for $I_2^1$ and
-$I_4^1$ in \cite[Theorem~6.1]{HK26}.
+$k$. Their Theorem~6.1 gives the Dulac map for the local model
+(6.1) associated with $I_2^1$ and $I_4^1$.
 
 Under arbitrary quadratic perturbations, zeros of the drift on
 the equator may approach one another or a passing trajectory.
-We therefore estimate derivatives of the full return, including the
-finite passage, on an interval that varies with the field.
+To count cycles we must also close the orbit through the finite
+saddle-node. We estimate derivatives of this full return on the
+interval of admissible inputs for each field, without requiring
+separation of the drift zeros.
 
 \paragraph{Counting returns.}
 Let $h$ denote height on an incoming section at infinity. Write $T$
@@ -215,7 +233,10 @@ with $d>0$. Sections~\ref{sec:variation} and~\ref{sec:observed}
 estimate variations along the graphs and transfer the estimates
 to the return sections, completing the upper bound. The construction
 in Section~\ref{sec:sharpness} uses the convergence of the passage
-maps proved in Appendix~\ref{app:passage}.
+maps proved in Appendix~\ref{app:passage}. Appendix~\ref{app:four}
+proves existence and isolation of four cycles independently.
+Only its final paragraph uses Proposition~\ref{prop:count} to
+deduce eventual hyperbolicity of the three approaching $\gr$.
 
 \paragraph{Conventions and notation.}
 All time changes preserve orientation in the open hemisphere.

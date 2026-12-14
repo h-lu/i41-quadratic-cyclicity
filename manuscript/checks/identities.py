@@ -79,6 +79,17 @@ def geometry():
     print("PASS field, parabola, slice determinant, chart and finite origin")
 
 
+def finite_equilibria():
+    """Equation (2.2) at mu=0, including the double-root locus in Section 2.1."""
+    X, Y, A, C = symbols("X Y A C")
+    dx, dy = quadratic_field(X, Y, A, C, 0, 0, 0)
+    zero(dy-X*(C+X+Y), "finite nullclines")
+    on_line = dx.subs(Y, -C-X)
+    zero(on_line-(X**2+(A+1)*X+C), "equilibrium equation off X=0")
+    zero(on_line.subs(C, (A+1)**2/4)-(X+(A+1)/2)**2, "double root")
+    print("PASS finite equilibrium equation and double root at zero drift parameters")
+
+
 def scalar_graphs():
     y, phi, M, ell, S, R0 = symbols("y phi M ell S R0")
     m = M/(ell*phi)
@@ -324,4 +335,5 @@ if __name__ == "__main__":
     model()
     realization()
     finite_gain()
+    finite_equilibria()
     print(f"PASS {count} exact checks. Analytic arguments are in the paper.")

@@ -1,8 +1,13 @@
-"""Exact auxiliary calculations for the four-cycle supplement.
+"""Exact auxiliary calculations for Appendix C.
 
 No integration of a sample orbit. The symbolic checks start with the affine
 field. Bounds use e <= 1/4096 and rho=e**32 after the indicated powers of
-e have been removed. The geometric arguments are in the supplement.
+e have been removed. The geometric arguments are in Appendix C.
+
+At fixed n we omit n subscripts on the scale and coefficients. In
+pullback_and_charts, B first denotes the coordinates of O_- after pullback
+and then the factor Z_sigma in the signed chart. The sign table uses D for
+Delta_n, distinct from the velocity D in the symbolic calculations.
 """
 from argparse import ArgumentParser
 from fractions import Fraction as F

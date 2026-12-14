@@ -7,7 +7,8 @@ PASS damping, curvature margins and terminal exponents
 PASS model residues, scale, four rational signs and critical points
 PASS cubic realization, the two clocks and both outer graphs
 PASS outer variation, conversion and gain calibration
-PASS 94 exact checks. Analytic arguments are in the paper.
+PASS finite equilibrium equation and double root at zero drift parameters
+PASS 97 exact checks. Analytic arguments are in the paper.
 PASS pullback, both nullclines, both signed clocks and energies
 PASS conic cancellation, exact transport, section conversion and gain
 PASS elementary bounds for the scales and the exponential
