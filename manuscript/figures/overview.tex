@@ -1,0 +1,53 @@
+% One disk per field. All coordinates are in TeX points. The top of the
+% marked circle is exactly 16 + 48 = 64, the equatorial ordinate.
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1pt,y=1pt,font=\small,
+    boundary/.style={draw=black!60,line width=.62pt},
+    base/.style={draw=blue!76!black,line width=1.12pt},
+    local/.style={draw=teal!73!black,line width=1.03pt},
+    remote/.style={draw=red!78!black,line width=1.03pt}]
+  \foreach \shift in {0,213}{
+    \begin{scope}[xshift=\shift pt]
+      \draw[boundary] (0,0) ellipse [x radius=85pt,y radius=64pt];
+      \node[black!75] at (70,60) {equator};
+      \fill (0,0) circle [radius=1.5pt] node[right] {$O$};
+    \end{scope}
+  }
+  \node at (0,93) {\textbf{(a)}\quad Marked field $F_*$};
+  \draw[base,postaction={decorate},decoration={markings,
+    mark=at position .385 with {\arrow{Stealth[length=2.5mm]}},
+    mark=at position .89 with {\arrow{Stealth[length=2.5mm]}}}]
+    (0,16) circle [radius=48pt];
+  \fill (-48,16) circle [radius=1.8pt] node[left] {$p_*$};
+  \node[blue!76!black] at (0,31) {$\gr$};
+  \begin{scope}[xshift=213pt]
+    \node at (0,93) {\textbf{(b)}\quad Four cycles of one $F_n$};
+    \foreach \rad in {30,36,42}{
+      \draw[local] (0,16) circle [radius=\rad pt];
+    }
+    \node[teal!73!black] at (0,29) {$\gamma_{j,n}$};
+    \node[teal!73!black] at (0,16) {$1\le j\le 3$};
+    \draw[remote] (0,-43) ellipse [x radius=16pt,y radius=8pt];
+    \fill (0,-43) circle [radius=1.5pt];
+    \node[red!78!black,right] at (18,-43) {$\gamma_{4,n}$};
+  \end{scope}
+  \foreach \shift in {0,213}{
+    \begin{scope}[xshift=\shift pt]
+      \draw[fill=white,line width=.65pt] (0,64) circle [radius=1.8pt] node[above] {$q_*$};
+      \draw[fill=white,line width=.65pt] (0,-64) circle [radius=1.8pt] node[below] {$-q_*$};
+    \end{scope}
+  }
+  \node at (106.5,-96) {
+    $\displaystyle
+      \iota_*(\gamma_{j,n})\xrightarrow[n\to\infty]{\dH}\gr
+      \quad (1\le j\le3)
+      \qquad\qquad
+      \iota_*(\gamma_{4,n})\xrightarrow[n\to\infty]{\dH}\{-q_*\}$};
+\end{tikzpicture}
+\caption{Schematic of Theorem~\ref{thm}. Arrows on $\gr$ show positive
+time. Open markers locate the two reference directions on the equator.
+Dots mark finite equilibria. The loops show nesting and separation,
+with no numerical orbit data.}
+\label{fig:overview}
+\end{figure}

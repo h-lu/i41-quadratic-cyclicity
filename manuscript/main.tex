@@ -4,17 +4,19 @@
 \ifdefined\pdftrailerid\pdftrailerid{}\fi
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
+\input{pdf-text}
 \usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
 \usepackage[margin=27mm]{geometry}
 \usepackage{microtype}
 \usepackage{tikz}
+\usepackage{float}
 \usetikzlibrary{arrows.meta,decorations.markings}
 \usepackage[hidelinks]{hyperref}
 \usepackage{bookmark}
 \hypersetup{
- pdftitle={Local cyclicity three for a quadratic realization of I\unichar{8324}\unichar{185} on an invariant parabola},
+ pdftitle={Sharp local cyclicity of three for a quadratic realization of I\unichar{8324}\unichar{185} on an invariant parabola},
  pdfauthor={Haibo Lu},
- pdfsubject={Limit cycles near a complete graphic with a nilpotent vertex at infinity},
+ pdfsubject={Sharp local cyclicity near a complete graphic with a nilpotent vertex at infinity},
  pdfkeywords={quadratic vector fields, local cyclicity, invariant parabola, return map, saddle-node, entry-exit}}
 \numberwithin{equation}{section}
 \newtheorem{theorem}{Theorem}[section]
@@ -38,33 +40,31 @@
 \DeclareMathOperator{\Int}{int}
 \setlength{\emergencystretch}{1em}
 \raggedbottom
-\title{Local cyclicity three for a quadratic realization of
+\title{Sharp local cyclicity of three for a quadratic realization of
        $I_4^1$ on an invariant parabola}
 \author{Haibo Lu\\
 \small Shanghai Institute of Technology, Shanghai 201418, People's Republic of China\\
 \small \href{mailto:luhaibo1985@gmail.com}{\texttt{luhaibo1985@gmail.com}}
 \quad \href{https://orcid.org/0009-0000-2717-5968}{ORCID 0009-0000-2717-5968}}
-\date{15 December 2026}
+\date{19 December 2026}
 
 \begin{document}
 \maketitle
 \begin{abstract}
-We study a quadratic field in which the two branches of an
-invariant parabola join a finite saddle-node to a nilpotent
-singularity of multiplicity four at infinity. We prove that this
-realization of $I_4^1$ has local cyclicity three under arbitrary
-quadratic perturbations. The bound holds for one coefficient
-neighborhood and one Hausdorff radius about the entire graphic
-on the Poincar\'e hemisphere. We attain it with three simultaneous
-hyperbolic limit cycles.
-Expansion at infinity can offset contraction at the saddle-node.
-We follow both halves of the passage at infinity from a common
-height and show that the logarithm of the return derivative has
-at most two zeros. For arbitrarily long passages in the most
-singular case, we prove strict concavity in a common parameter
-on the span of three putative zeros. Along a different explicit
-sequence, three cycles approach the graphic while a fourth
-approaches the opposite equatorial point.
+We prove that a complete directed graphic of type $I_4^1$ on an
+invariant parabola has local cyclicity three when all twelve
+coefficients of the real quadratic field may vary. The parabola joins a finite
+saddle-node to a nilpotent singularity of multiplicity four at
+infinity. We construct arbitrarily small perturbations for which
+three hyperbolic cycles of the same field are simultaneously close
+to the entire graphic in Hausdorff distance on the closed upper
+hemisphere. For all sufficiently small perturbations, the zeros
+of the first-return displacement at cycles near the graphic have
+total multiplicity at most three. The bound persists when we replace
+the finite passage by a class of nonlinear $C^3$ closing maps.
+A separate explicit sequence of fields has at least four limit
+cycles per field. Three nested cycles converge to the graphic
+and a fourth to the antipodal point at infinity.
 \end{abstract}
 
 \noindent\textbf{Keywords.} Quadratic vector fields, local cyclicity,
@@ -86,18 +86,30 @@ invariant parabola, saddle-node, entry--exit relation.
 
 \section*{Reproducibility}
 \addcontentsline{toc}{section}{Reproducibility}
-The proofs are analytic. The source package includes optional
-scripts that check selected algebraic and differential identities
-and rational bounds, verify the four sign estimates in
-Appendix~\ref{app:four} and reproduce Figure~\ref{fig:profile}.
+The proofs are analytic. The accompanying scripts check selected
+identities and rational bounds, including the sign estimates in
+Section~\ref{sec:four-upper} and the change of coordinates in
+Section~\ref{sec:four-comparison}. Figures~\ref{fig:overview}
+and~\ref{fig:circuit} are schematic. The scripts check the nesting
+and tangency in Figure~\ref{fig:overview} and reproduce
+Figure~\ref{fig:profile}. In each panel of Figure~\ref{fig:profile}
+they bound the Hausdorff distance between the plotted polyline and
+the graph of $\Phi$ in \eqref{eq:Phi} by $0.002$~mm at the scale
+of the PDF.
+This bound concerns the limiting function alone.
 
 \section*{Declarations}
 \addcontentsline{toc}{section}{Declarations}
 The author received no specific funding for this research and declares
-no competing interests. The author used OpenAI Codex for mathematical
-exploration, proof drafting, exposition, literature searches, figures,
-programming and consistency checks. The author is responsible for the
-mathematical claims and the manuscript.
+no competing interests.
+
+\par\medskip
+\noindent\textbf{Declaration of AI assistance.}
+The author used OpenAI Codex (including GPT-6.3 Astra) for
+mathematical exploration, proof drafting, exposition, literature
+searches, figures, programming, and checks of consistency and
+reproducibility. The author is responsible for the mathematical
+claims and the manuscript.
 
 \phantomsection
 \addcontentsline{toc}{section}{References}

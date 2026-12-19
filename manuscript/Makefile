@@ -1,6 +1,6 @@
 # Reproducible metadata. One TeX document includes all three appendices.
 export TZ := UTC
-export SOURCE_DATE_EPOCH := 1797292800
+export SOURCE_DATE_EPOCH := 1797638400
 export FORCE_SOURCE_DATE := 1
 OUT := build
 TEXFLAGS := -no-shell-escape -interaction=nonstopmode -halt-on-error -file-line-error
@@ -21,7 +21,10 @@ check: pdf
 verify: check
 	python3 -B checks/identities.py > $(OUT)/check-output.txt
 	python3 -B checks/four_cycles.py >> $(OUT)/check-output.txt
+	python3 -B checks/comparison.py >> $(OUT)/check-output.txt
 	python3 -B figures/profile.py --check >> $(OUT)/check-output.txt
+	python3 -B checks/drawings.py >> $(OUT)/check-output.txt
+	python3 -B checks/test_drawings.py >> $(OUT)/check-output.txt
 	cat $(OUT)/check-output.txt
 	diff -u expected-check-output.txt $(OUT)/check-output.txt
 

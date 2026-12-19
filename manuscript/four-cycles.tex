@@ -4,8 +4,11 @@ In Section~\ref{sec:sharpness} we vary two coefficients to obtain
 three simple zeros of a displacement. Here we prescribe all twelve
 coefficients in advance. Three orbits pass near $q_*$ and close
 through the finite plane. A fourth closes entirely near $-q_*$.
-The existence and isolation of these four cycles are independent
-of the upper bound in Theorem~\ref{thm:main}.
+The existence and isolation of these four cycles are proved here by
+the explicit equations below and are independent of the upper bound
+in Theorem~\ref{thm:main}. The fourth cycle is included to separate
+the local count from any assertion about all periodic orbits in the
+plane.
 
 \subsection{The sequence of quadratic fields}\label{sec:four-fields}
 
@@ -28,8 +31,8 @@ As $n\to\infty$, $F_n\to F_*$ in quadratic coefficients and
  \max_{1\le j\le3}\dH(\iota_*(\gamma_{j,n}),\gr)\to0,
  \qquad \dH(\iota_*(\gamma_{4,n}),\{q^-\})\to0 .
 \]
-Consequently no coefficient neighborhood of $F_*$ has a
-whole-plane bound of three.
+Consequently every coefficient neighborhood of $F_*$ contains
+a field with at least four limit cycles in the plane.
 \end{theorem}
 
 \paragraph{The coefficients.}
@@ -201,8 +204,10 @@ is at least $\eps/64$. The entrance height $w_{\rm in}$ is positive,
 so the remaining time is at most $64\log(h_n/w_{\rm in})/\eps$.
 Thus the first return takes finite time even when the orbit
 approaches the root $-1$. For $\sigma=+1$ a zero of $r'$ would
-give $r''=\ell w'>0$, excluding a first zero. For $\sigma=-1$
-we use only confinement if the orbit reaches $r=1/2$.
+give $r''=\ell w'>0$, excluding a first zero.
+For either sign, $\mathrm dr/\mathrm ds>0$ at $r=1/2$ as long as
+$w\le h_n$. Thus the orbit with $u=2\eps$ cannot cross back through
+that line before returning, even in the reversed lower flow.
 
 Both hits are transverse, and the flow is analytic near each
 finite segment. On a compact middle portion $w<h_n$ strictly,
@@ -612,5 +617,121 @@ three. All three zeros are therefore simple. The local first
 return has positive derivative different from one, so the three
 cycles are hyperbolic for all sufficiently large $n$. This gives
 a second proof of sharpness. The fourth cycle stays away from
-the graphic. We draw no conclusion about its hyperbolicity or an
-upper bound for the whole plane.
+the graphic. The local estimate gives no information about its
+multiplicity.
+
+\subsection{Comparison with a multiplicity bound for one real direction}
+\label{sec:four-comparison}
+
+The sign changes in Section~\ref{sec:four-upper} also allow us to
+check the multiplier hypothesis of \cite[Lemma~18.2]{CD26} for
+every $n\ge1$. We first express \eqref{field} in the chart of
+\cite[\S\S18.1--18.2, (18.1)]{CD26},
+\begin{equation}\label{eq:comparison-chart}
+ \dot x_1=\hat q x_1^2+\hat B x_1 y_1+\hat C y_1^2
+              +\hat d x_1+\hat e y_1+\hat j,\qquad
+ \dot y_1=x_1 y_1+\hat g .
+\end{equation}
+Consider the case $0<\hat q<1$, $\hat B,\hat g>0$ and
+$\hat B^2+4(1-\hat q)\hat C<0$, with two finite equilibria.
+Suppose a focus of positive trace in $y_1>0$ is
+surrounded by a periodic orbit of multiplier at least one.
+Parts (1) and (3) of the lemma assert that the periodic orbits
+in $y_1>0$ have total multiplicity at most three and that
+$y_1<0$ contains exactly one cycle, hyperbolic and attracting
+in reversed time. The multiplicity argument in
+\cite[pp.~120--121]{CD26} uses the bound on distinct cycles in
+\cite[Theorem~1.1(i)]{Gerko26} together with tests for contact
+and splitting of multiple returns.
+
+\paragraph{The change of coordinates.}
+Write $\rho=\rho_n$, $k=k_n$ and set
+\[
+ d=1+2\eps\rho,\qquad s=\rho(d+k\rho),\qquad
+ l=A_n+c\rho,\qquad h=\frac{1+\rho l}{s},\qquad Z=X+\rho Y .
+\]
+By \eqref{field}, $\dot Z=dZ^2-sZY+lZ-(1+\rho l)Y$. Hence
+the affine change
+\[
+ x_1=dZ-sY+l-dh,\qquad y_1=Z+h
+\]
+has determinant $s>0$ and gives \eqref{eq:comparison-chart} with
+$\hat g=h(dh-l)=h(d-lk\rho^2)/s>0$, since $0<l<2$.
+From $\dot x_1=d\dot y_1-s\mathsf N$ we obtain
+\begin{equation}\label{eq:comparison-coefficients}
+ \begin{aligned}
+ s\hat q&=\rho(1-\rho),&
+ s\hat B&=\rho^2\big(2\eps d+k(d+1-2\rho)\big),\\
+ s\hat C&=-k\rho^2(d+k\rho^2),&
+ \hat B^2+4(1-\hat q)\hat C&=4\rho^2(\eps^2-k)=-4\rho^2\eps^4 .
+ \end{aligned}
+\end{equation}
+Thus $0<\hat q<1$, $\hat B>0$ and $\hat C<0$. The horizontal
+direction is the only real projective direction at infinity,
+since $(\hat q-1)r^2+\hat B r+\hat C=0$ has no real root
+$r=x_1/y_1$ by \eqref{eq:comparison-coefficients}.
+The homogeneous quadratic part has Jacobian determinant
+$2(\hat q x_1^2-\hat C y_1^2)>0$ off the origin. Its normalization
+on the unit circle has degree $+2$, since the preimages of $(1,0)$
+are $(\pm1,0)$, both of positive orientation. This determinant
+remains positive definite under affine changes and constant time
+rescaling. Thus $F_n$ lies outside the scope of
+\cite[Corollary~1.2]{Gerko26}, which requires a nonpositive
+value at some nonzero vector.
+
+On $\dot y_1=0$ the divergence multiplied by $y_1$ is
+$\hat B y_1^2+\hat d y_1-(1+2\hat q)\hat g$. This polynomial
+has roots $-a,b$ with $a,b>0$. The scalings
+$x_1=a\hat B x_2$, $y_1=a y_2$, $t_2=a\hat B t$
+give the normalization of \cite[\S18.2]{CD26}, with mixed
+coefficient one and damping roots $-1,b/a$.
+The ordinates of $O$ and $O_-$ before this scaling are
+\[
+ h>0,\qquad h-\frac{1}{k\rho^2}
+         =-\frac{d-lk\rho^2}{s k\rho}<0 .
+\]
+In the auxiliary time of \eqref{field}, the determinant at $O_-$
+is $1/(k\rho^3)-c>0$. At $O$ the trace is $A_n>0$ and the
+determinant is $c$, with $A_n^2<4c$ by \eqref{par}. Thus $O$ is
+a repelling focus. The ratio of squared trace to determinant
+at this focus is invariant under affine changes and constant time
+rescaling. Here $A_n^2/c\to1$, whereas the ratio tends to zero
+in the weak-focus limit of \cite[Theorem~1.4]{CD26}.
+
+Since $\dot y_1=\hat g>0$ on $y_1=0$, a periodic orbit cannot
+cross this line. By Section~\ref{sec:four-limits} the three cycles
+surrounding $O$ lie above it and the fourth lies below it.
+
+\paragraph{The multiplier condition.}
+By Section~\ref{sec:four-upper} the derivative of the coordinate
+$\mathsf U_R(u)$ never vanishes, and \eqref{raw-u} gives
+\[
+ \mathsf U_R(2\eps)-\mathsf U_R(\eps/2)
+ \le -15\eps^2/8+6\eps^8<0 .
+\]
+Hence $\mathsf U_R'<0$. By the sign table following
+\eqref{displacement}, $\Delta_n(\eps/2)<0<\Delta_n(2\eps)$.
+At the first zero $u_0$ in this gap, $\Delta_n'(u_0)\ge0$
+since $\Delta_n<0$ on $[\eps/2,u_0)$. For the first return
+$\mathcal P$ in the coordinate $\mathsf U$ we have, near $u_0$,
+\[
+ \Delta_n=\mathsf U_R-\mathcal P\circ\mathsf U_R,\qquad
+ \mathcal P'(\mathsf U_R(u_0))
+       =1-\frac{\Delta_n'(u_0)}{\mathsf U_R'(u_0)}\ge1 .
+\]
+
+\paragraph{Scope of the comparison.}
+If one accepts \cite[Lemma~18.2]{CD26}, the three distinct
+upper cycles constructed in Section~\ref{sec:four-upper} exhaust
+the multiplicity bound and are hyperbolic for every $n$.
+The fourth would be the unique lower cycle, hyperbolic and
+repelling in our time. Locating the two Hausdorff limits still
+requires the orbit estimates in Section~\ref{sec:four-limits}.
+
+For the fields \eqref{p4:path} in Section~\ref{sec:sharpness},
+$M(\gamma+\varrho\xi)=\varrho^3P_\eps(\xi)$ has three distinct
+real roots $-1,\eps,3\eps/2$ in $\xi$. An affine change preserves
+the number of projective directions, so the same lemma cannot
+apply there. It concerns actual quadratic flows, whereas
+Proposition~\ref{prop:count} allows the closing map $B$ to vary
+independently and also bounds the zeros of $\Lr$.
