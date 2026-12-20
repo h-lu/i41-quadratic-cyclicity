@@ -1,6 +1,6 @@
 # Sharp local cyclicity of three for a quadratic realization of I₄¹ on an invariant parabola
 
-[![Lean formal verification](https://github.com/h-lu/i41-quadratic-cyclicity/actions/workflows/lean.yml/badge.svg?branch=lean%2Fi41-theorem-1.1)](https://github.com/h-lu/i41-quadratic-cyclicity/actions/workflows/lean.yml?query=branch%3Alean%2Fi41-theorem-1.1)
+[![Lean formal verification](https://github.com/h-lu/i41-quadratic-cyclicity/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/h-lu/i41-quadratic-cyclicity/actions/workflows/lean.yml?query=branch%3Amain)
 
 **Haibo Lu · Shanghai Institute of Technology · Preprint, 19 December 2026**
 
