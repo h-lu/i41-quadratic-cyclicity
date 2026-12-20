@@ -1,0 +1,38 @@
+2026-12-12, 37 pages
+PDF commit fd76a8a9bd0f872fd51756b9ac3071524c90e69a
+PDF SHA-256 0dca2bb930587994f819bf9bf0fb7d6ba2f0f6906ecb18c67145ed61c1cab840
+Source commit 344ee399953c6080918ae07c5e0358666c3ff48a
+thm:main SHA-256 942bd7a8d486d78af78a94f8c71462df2be7611f14701cecfde84ac40c909ad6
+Page 2   Theorem 1.1
+Page 5   Lemma 2.2
+Page 6   Lemma 2.3
+Page 7   Lemma 2.4
+Page 8   Proposition 3.1
+Page 30   Theorem 1 (outside local target)
+
+2026-12-15, 37 pages
+PDF commit e89c49a85278823057d42fb6ca299d51b277a991
+PDF SHA-256 a7795ccc85d9a99c990d5b10a32cee6f0a6dfd60b23bd23fe3522244fa216324
+Source commit e89c49a85278823057d42fb6ca299d51b277a991
+thm:main SHA-256 942bd7a8d486d78af78a94f8c71462df2be7611f14701cecfde84ac40c909ad6
+Page 2   Theorem 1.1
+Page 6   Lemma 2.2
+Page 7   Lemma 2.3
+Page 8   Lemma 2.4
+Page 8   Proposition 3.1
+Page 29   Theorem C.1 (outside local target)
+
+2026-12-19 v4, 40 pages
+PDF commit 1d7f9189ac4568e9469101b822aff65da05ccff9
+PDF SHA-256 602413b97cfe8c7a545ebb18f81f095a8aa330465cd2c7d7204bc37630b6628b
+Source commit 1d7f9189ac4568e9469101b822aff65da05ccff9
+thm:main SHA-256 942bd7a8d486d78af78a94f8c71462df2be7611f14701cecfde84ac40c909ad6
+Page 2   Theorem 1.1
+Page 7   Lemma 2.2
+Page 8   Lemma 2.3
+Page 9   Lemma 2.4
+Page 10   Proposition 3.1
+Page 30   Theorem C.1 (outside local target)
+
+All three source blocks for the main theorem are byte-identical.
+Only the 40-page edition supplies the definitions and proof targets in this development.
