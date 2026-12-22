@@ -1,0 +1,18 @@
+name: Palomar mechanical preflight
+on:
+  push:
+    branches: [palomar-main-results-20261222]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  i41:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@d066dabad07f4926a9cc6e51c0a69424d3305af0
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: d066dabad07f4926a9cc6e51c0a69424d3305af0
+      request_id: i41preflight
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"project_path":"formal","comparator_config_path":"formal/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'

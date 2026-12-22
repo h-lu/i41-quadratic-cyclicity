@@ -1,0 +1,38 @@
+version: "v0.4"
+project:
+  name: "Sharp local cyclicity of three for a quadratic realization of I41 on an invariant parabola"
+  description: "Near the specified planar quadratic vector field, the full marked graphic has exact local cyclicity three in the twelve-coefficient space. The upper bound counts actual first-return multiplicity. Arbitrarily nearby actual fields have three distinct hyperbolic cycles simultaneously approaching the full graphic, with attraction, repulsion and attraction in shooting-window order. Both geometric and multiplicity cyclicities equal three."
+  authors: ["Haibo Lu"]
+  responsible_maintainers: ["Haibo Lu"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.DS"]
+  msc2020: ["34C07"]
+sources:
+  - title: "Sharp local cyclicity of three for a quadratic realization of I41 on an invariant parabola"
+    type: paper
+    authors: ["Haibo Lu"]
+    id: "10.5281/zenodo.22768427"
+    location: "https://doi.org/10.5281/zenodo.22768427"
+    relationship: formalizes
+    note: "Frozen 40-page v4, page 2, together with the page-3 multiplicity statement and the demonstrated stability pattern. Appendix C is not submitted."
+status:
+  scope: "Frozen 40-page v4, page 2, together with the page-3 multiplicity statement and the demonstrated stability pattern. Appendix C is not submitted."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+    - method: agent
+      framework: "OpenAI Codex"
+      tool_setup: "Lean 4.36.0 and pinned Lake dependencies."
+  notes: "Mainly AI-written; the human author has read and understood part of the work."
+review:
+  status: "agent-reviewed"
+  notes: "The public source was checked in its dedicated GitHub Lean workflow. The Challenge and Solution entries were prepared separately from the proof. No human peer review or full human verification is claimed."
+alignment:
+  statements:
+    - source: "Theorem 1.1"
+      lean: "I41.Palomar.theorem_1_1"
+      module: "Solution"
+      status: "proved"

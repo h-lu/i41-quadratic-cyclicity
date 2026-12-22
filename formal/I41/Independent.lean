@@ -1,5 +1,7 @@
 module
 
+public import I41.PalomarDefinitions
+
 public import I41.Reduction.Upper
 public import I41.Sharp
 
@@ -43,10 +45,6 @@ theorem upper_direct : Upper := by
 
 theorem theorem_1_1_direct : Theorem11 :=
   ⟨upper_direct,sharp,cyclicity_eq_three upper_direct sharp⟩
-
-def multiplicityCyclicity : ℕ∞ :=
-  ⨅ (V : Set QuadField) (_ : IsOpen V) (_ : base ∈ V) (δ : ℝ) (_ : 0 < δ),
-    ⨆ (F : QuadField) (_ : F ∈ V), multiplicityCount F δ
 
 theorem multiplicity_cyclicity : multiplicityCyclicity = 3 := by
   refine le_antisymm ?_ ?_

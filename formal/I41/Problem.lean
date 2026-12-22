@@ -1,5 +1,7 @@
 module
 
+public import I41.PalomarDefinitions
+
 public import I41.Common.Poincare
 public import I41.Common.PoincareDisc
 public import Mathlib.Analysis.Calculus.Deriv.Prod
@@ -16,28 +18,6 @@ existential in `IsPeriodicOrbit` and does not occur in the counted type.
 noncomputable section
 open Set Metric Filter Topology
 namespace I41
-
-abbrev Plane := ℝ × ℝ
-abbrev Orbit := Set Plane
-
-def lam : ℝ := 1 / Real.sqrt 3
-
-def base : QuadField :=
-  ⟨0, lam, -1, 1, 0, 0, 0, 1, lam, 2 * lam, 1, 0⟩
-
-def parabola (x : ℝ) : ℝ := x ^ 2 / 2 - lam * x - (1 + lam ^ 2) / 2
-
-def arc (x : ℝ) : PoincareDisc := poincareEmbed (x, parabola x)
-
-def saddle : PoincareDisc := poincareEmbed (-2 * lam, 2 / 3)
-
-def q : PoincareDisc := northPole
-
-/-- The two branches are marked separately. Their time orientations are
-from q to the saddle and from the saddle to q respectively. -/
-def incoming : Set PoincareDisc := closure (arc '' Iio (-2 * lam))
-def outgoing : Set PoincareDisc := closure (arc '' Ioi (-2 * lam))
-def graphic : Set PoincareDisc := incoming ∪ outgoing
 
 lemma lam_pos : 0 < lam := by unfold lam; positivity
 
@@ -115,36 +95,6 @@ lemma equilibrium_on_arc_iff (x : ℝ) :
     have h : (base.eval (-2*lam,parabola (-2*lam))).1 = 0 := by
       rw [parabola_speed]; ring
     exact Prod.ext h (by simpa only [h, mul_zero, sub_self, sub_zero, Prod.snd_zero] using parabola_drift (-2*lam) (parabola (-2*lam)))
-
-/-- The metric on the hemisphere is the round great-circle metric. -/
-def distanceToGraphic (Γ : Orbit) : ℝ :=
-  hausdorffDist (poincareEmbed '' Γ) graphic
-
-def counted (F : QuadField) (δ : ℝ) : Set Orbit :=
-  {Γ | IsLimitCycle F Γ ∧ distanceToGraphic Γ < δ}
-
-def n (F : QuadField) (δ : ℝ) : ℕ∞ := (counted F δ).encard
-
-def multiplicityCount (F : QuadField) (δ : ℝ) : ℕ∞ :=
-  cycleMultiplicityIn F (fun Γ => distanceToGraphic Γ < δ)
-
-def cyclicity : ℕ∞ :=
-  ⨅ (V : Set QuadField) (_ : IsOpen V) (_ : base ∈ V) (δ : ℝ) (_ : 0 < δ),
-    ⨆ (F : QuadField) (_ : F ∈ V), n F δ
-
-def Upper : Prop :=
-  ∃ V : Set QuadField, IsOpen V ∧ base ∈ V ∧ ∃ δ > 0, ∀ F ∈ V, n F δ ≤ 3
-
-def UpperWithMultiplicity : Prop :=
-  ∃ V : Set QuadField, IsOpen V ∧ base ∈ V ∧ ∃ δ > 0, ∀ F ∈ V, multiplicityCount F δ ≤ 3
-
-def Sharp : Prop :=
-  ∀ U ∈ 𝓝 base, ∀ δ > 0, ∃ F ∈ U, ∃ Γ : Fin 3 → Orbit,
-    Function.Injective Γ ∧ ∀ i, IsPeriodicOrbit F (Γ i) ∧
-      IsHyperbolic F (Γ i) ∧ distanceToGraphic (Γ i) < δ
-
-/-- Main target, with no inputs. This is a proposition, not a proof. -/
-def Theorem11 : Prop := Upper ∧ Sharp ∧ cyclicity = 3
 
 lemma orbit_nonempty {F : QuadField} {Γ : Orbit} (hΓ : IsPeriodicOrbit F Γ) :
     Γ.Nonempty := by

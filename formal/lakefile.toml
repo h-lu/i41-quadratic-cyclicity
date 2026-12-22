@@ -15,3 +15,9 @@ rev = "v4.36.0"
 
 [[lean_lib]]
 name = "I41"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
