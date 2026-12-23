@@ -14,6 +14,8 @@
 
 ## Lean formalization
 
+**Palomar Registry:** [PALOMAR-2026-12-23-000106 (version 1)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000106&version=1) independently registers the Lean formalization of Theorem 1.1, including exact geometric and multiplicity cyclicity three. The compared theorem has existential stability labels (two attracting and one repelling); the ordered shooting-window assignment is a separate Lean result.
+
 [Theorem 1.1 and the first-return multiplicity bound](formal/I41/Result.lean) are formalized in Lean 4. The verified statement gives a uniform local bound of three, including multiplicities, and realizes three distinct hyperbolic limit cycles in one perturbed quadratic field. In the construction their stability alternates: attracting, repelling, attracting.
 
 The [standalone Lean project](formal/README.md) documents the correspondence with the paper and how to reproduce the verification. CI builds the proof, checks that it uses only the three standard Lean axioms, and replays the theorem and four external statements in a fresh kernel. To run the same checks locally:
